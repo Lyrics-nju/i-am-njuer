@@ -1,0 +1,26 @@
+name = "i-am-njuer"
+main = "src/njuer.py"
+compatibility_date = "2026-12-04"
+compatibility_flags = ["python_workers"]
+workers_dev = true
+preview_urls = false
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+
+[[durable_objects.bindings]]
+name = "STORE"
+class_name = "Store"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Store"]
+
+[vars]
+NJU_VALIDATE = "0"
+
+[[rules]]
+type = "ESModule"
+globs = ["**/nju_password.mjs"]
+fallthrough = true

@@ -15,3 +15,4 @@ __pycache__/
 /docs/*
 !/docs/成就审核清单.md
 !/docs/screenshots/
+.wrangler/

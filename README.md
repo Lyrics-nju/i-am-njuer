@@ -2,6 +2,8 @@
 
 I am NJUer 是给南京大学学生和校友用的校园纪念册。把一段文字、几张照片和校园地点记在同一页，之后可以沿着月份、地点和相册把那一天找回来。你也可以逛四个校区的图鉴，或者把愿意分享的相片贴到 @NJUers。
 
+[打开在线版](https://i-am-njuer.zackcloud.workers.dev)
+
 <img src="docs/screenshots/home.png" width="260" alt="四季徽章首页，底部展示自动滚动的校园照片带">
 
 ## 写下自己的南大时光
@@ -55,7 +57,11 @@ powershell -ExecutionPolicy Bypass -File .\start.ps1
 
 ### 公网部署
 
-部署需要一个能运行 Python 和 SQL Server ODBC 驱动的应用环境、一座可持续写入的新数据库，以及托管平台提供的 HTTPS 入口。可以使用平台分配的域名。GitHub Pages 可托管静态展示，完整应用需要 Python 服务和数据库。[Azure App Service 的 Python 部署文档](https://learn.microsoft.com/en-us/azure/app-service/quickstart-python) · [Azure SQL Database 免费配额](https://learn.microsoft.com/en-us/azure/azure-sql/database/free-offer)
+在线版运行在 Cloudflare Workers，沿用 Flask 页面、功能和静态素材。账号、记录和照片由独立的 SQLite Durable Object 保存。本机版仍使用 SQL Server，两个环境各有自己的数据。
+
+部署文件位于 `deploy/cloudflare/`。在仓库根目录运行 `python deploy/cloudflare/build.py`，在 `.runtime/cloudflare-build` 生成 Wrangler 发布目录。已在 Cloudflare 配置 `NJU_SECRET` 的项目可从发布目录运行 `npx wrangler deploy` 更新。全新项目需要设置强随机的 `NJU_SECRET`，并使用新的 Worker 名称绑定独立资源。密钥保存在 Cloudflare 的 Secret 配置中。
+
+如果希望自行托管 SQL Server 版本，可以部署到支持 Python 和 Microsoft ODBC Driver 18 的应用环境，并连接持久化的 SQL Server 数据库。[Azure App Service 的 Python 部署文档](https://learn.microsoft.com/en-us/azure/app-service/quickstart-python) · [Azure SQL Database 免费配额](https://learn.microsoft.com/en-us/azure/azure-sql/database/free-offer)
 
 | 环境变量 | 用途 |
 | --- | --- |
