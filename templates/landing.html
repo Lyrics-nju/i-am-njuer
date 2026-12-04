@@ -1,0 +1,19 @@
+{% extends 'base.html' %}{% from 'macros.html' import icon with context %}{% set entry_icons={'spring':'pencil','summer':'book','autumn':'pin','winter':'film'} %}{% block main %}
+<section class="landing-hero" aria-labelledby="landing-title">
+<div class="landing-intro"><h1 id="landing-title">I am <em>NJUer</em></h1><p>我的南大 · 四季记忆</p></div>
+<div class="badge-stage" aria-label="四季徽章入口">
+{% for endpoint,label,season,building,asset in nav_badges %}
+<a class="season-badge badge-{{ asset }}" href="{{ url_for(endpoint) }}" data-badge>
+<span class="sticker {{ asset }}" aria-hidden="true"></span><span class="badge-caption"><strong>{{ icon(entry_icons[asset]) }}{{ label }}</strong><small class="sr-only">{{ building }} · {{ season }}</small></span></a>
+{% endfor %}
+</div>
+</section>
+<section class="strip-section" aria-label="照片带">
+<div class="photo-strip" id="landing-photos" data-drag data-landing-strip>
+{% for r in entries %}<a class="strip-photo" href="{{ url_for('memory',mid=r.id) }}"><img src="{{ url_for('photo',pid=r.cover) }}" alt="" {% if loop.index>4 %}loading="lazy"{% endif %}><span class="sr-only">{{ r.title or '未命名记忆' }}</span></a>{% endfor %}
+{% for place,picture in campus_photos %}<a class="strip-photo" href="{{ url_for('landmark',lid=place.id) }}"><img src="{{ atlas_photo_url(picture) }}" alt="" {% if loop.index>4 %}loading="lazy"{% endif %}><span class="sr-only">{{ place.name }}</span></a>{% endfor %}
+</div>
+<div class="landing-strip-controls" aria-label="照片带控制" hidden>
+{% for position in ['开头','中间','末尾'] %}<button class="strip-dot" type="button" aria-label="照片带{{ position }}" aria-controls="landing-photos"></button>{% endfor %}
+<button class="strip-motion" type="button" aria-label="暂停自动滚动" aria-controls="landing-photos"><span aria-hidden="true">Ⅱ</span></button>
+</div></section>{% endblock %}

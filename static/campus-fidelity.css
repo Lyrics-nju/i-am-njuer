@@ -1,0 +1,247 @@
+/* Artwork stays in separate layers so the hand-painted surfaces frame live, usable controls. */
+:root {--ink-wash:#694935;--paper-light:#fff1d2;--soft-cast:0 3px 7px #58382130,0 8px 14px #5838211f}
+.surface-landing .strip-section {position:relative;isolation:isolate}
+.surface-landing .strip-section::before,.surface-landing .strip-section::after {
+  content:'';position:absolute;z-index:-1;pointer-events:none;bottom:1.35rem;
+  width:min(36%,300px);height:clamp(105px,25vw,227px);background:center bottom/contain no-repeat;
+  opacity:.58;filter:blur(.55px);
+}
+.surface-landing .strip-section::before {left:-3.3%;background-image:url(art/materials/landing-peach-trees.webp)}
+.surface-landing .strip-section::after {right:-3.3%;background-image:url(art/materials/landing-gingko-trees.webp)}
+.surface-landing .photo-strip.has-fan {
+  --fan-card:clamp(125px,46vw,209px);
+  gap:0;padding:1.8rem calc((100% - var(--fan-card)) / 2) 1.25rem;
+  align-items:center;
+}
+.surface-landing .photo-strip.has-fan .strip-photo {
+  position:relative;z-index:var(--fan-layer,1);
+  flex:0 0 var(--fan-card);margin-top:0;
+  transform:translateY(var(--fan-drop,0)) rotate(var(--fan-tilt,0deg)) scale(var(--fan-scale,1));
+  transform-origin:center 70%;
+  filter:blur(var(--fan-blur,0));opacity:var(--fan-opacity,1);
+  border:1px solid #c8aa7d;
+  background:linear-gradient(145deg,#fff9e2,#e9cf9d);
+  box-shadow:0 3px 6px #6e4b2a62,0 9px 10px #714b2b26;
+}
+.surface-landing .photo-strip.has-fan .strip-photo + .strip-photo {margin-left:calc(var(--fan-card)*-.26)}
+.surface-landing .photo-strip.has-fan .strip-photo img {aspect-ratio:1.14;filter:saturate(.9)}
+.surface-landing .photo-strip.has-fan .strip-photo:focus-visible {filter:none;opacity:1;z-index:12}
+.surface-landing .landing-strip-controls {z-index:1}
+.surface-landing .strip-motion {color:#6b4b34}
+.journal-cover-page {
+  padding-top:1.5rem;
+  background:
+    linear-gradient(90deg,#76546d 0 7px,#9d77699e 8px,#b48a566f 14px,transparent 29px),
+    radial-gradient(ellipse at 61% 21%,#fff5d2a6,transparent 68%),
+    url(art/materials/journal-page.webp) center bottom/100% auto no-repeat,
+    #f1ddbc url(art/surfaces/paper.webp) center/200px auto;
+  box-shadow:inset 0 0 16px #70482543,0 4px 0 #a07957,0 8px 0 #71515b,0 15px 25px #633c3b48;
+  min-height:clamp(490px,74svh,625px);
+}
+.journal-cover-page::before {
+  inset:11px 12px 11px 20px;border-color:#a67a4b4a;border-style:dashed;
+  box-shadow:inset 0 0 0 2px #fff4d652;
+}
+.journal-cover-page h1 {transform:rotate(-1.3deg);color:#4d331f}
+.journal-cover-page > p {transform:rotate(-1deg);border-top:1px solid #a77d5350}
+.journal-cover-page::after {
+  inset:auto -.6rem auto auto;top:-.85rem;width:135px;height:114px;
+  mask-image:none;background:url(art/materials/ginkgo.webp) right top/contain no-repeat;
+  z-index:2;opacity:.83;pointer-events:none;
+}
+.journal-cover::before {
+  content:'';position:absolute;z-index:3;top:.65rem;right:max(.5rem,calc(50% - 221px));
+  width:47px;height:56px;background:url(art/materials/painterly-clip.webp) center/contain no-repeat;
+  transform:rotate(15deg);filter:drop-shadow(0 3px 2px #5e442e5e);pointer-events:none;
+}
+.journal-cover-print {
+  isolation:isolate;width:clamp(137px,48vw,186px);display:block;aspect-ratio:.83;
+  background:linear-gradient(155deg,#fff4d9,#e8cda0);padding:.55rem .57rem .91rem;
+  box-shadow:0 5px 11px #73512e48,inset 0 0 0 1px #fee9b8;
+  border:1px solid #c4a47b;border-radius:8px 4px 7px 5px;transform:rotate(-9deg);
+}
+.journal-cover .journal-start > .mini-icon,.notebook .notebook-actions button > .mini-icon {background:transparent}
+.journal-cover-print img {display:block;width:100%;height:100%;object-fit:cover;filter:saturate(.87) blur(.25px);border-radius:2px}
+.journal-cover-print::before {height:15px;background:linear-gradient(#f4cf8c8a,#dfb87f92);z-index:2}
+.journal-cover-print::after {
+  content:'';position:absolute;z-index:-1;inset:.22rem -.38rem -.42rem .22rem;
+  background:#e6cda2;border:1px solid #c8a977;border-radius:6px 3px 7px 4px;
+  transform:rotate(3deg);box-shadow:0 4px 6px #6d4b2c30;
+}
+.notebook {
+  border:0;border-radius:12px 15px 13px 10px;
+  background:linear-gradient(90deg,#bd91592f,transparent 4%,transparent 94%,#b3865340),
+    #f7e8c9 url(art/surfaces/paper.webp) center/255px auto;
+  padding:clamp(.35rem,1vw,.75rem);box-shadow:inset 0 0 16px #8d5f393c,var(--soft-cast);
+}
+.notebook::before {
+  top:-.95rem;right:1.1rem;width:48px;height:60px;
+  background:url(art/materials/painterly-clip.webp) center/contain no-repeat;
+  clip-path:none;transform:rotate(13deg);filter:drop-shadow(1px 3px 2px #563b2d54);
+}
+.notebook-photo {
+  background:radial-gradient(ellipse at 32% 39%,#fff5d96b,transparent 67%),
+    linear-gradient(270deg,#9a674425,transparent 8%);
+}
+.notebook-writing {
+  background:linear-gradient(90deg,#9870471f,transparent 7%),
+    url(art/materials/journal-page.webp) center bottom/100% auto no-repeat;
+}
+.notebook-photo::after {top:clamp(9.2rem,22vw,17rem);bottom:auto;right:.18rem;opacity:.53}
+.notebook-writing .field-label,.journal-location legend {color:#6e4d36}
+.notebook-writing .field-label .mini-icon,.wall-controls .mini-icon,.atlas-tool-row .mini-icon,.feed-controls .mini-icon {
+  opacity:.84;filter:saturate(.7) sepia(.08);
+}
+.notebook-writing textarea,.notebook-writing input[name=title] {font-weight:400}
+.notebook-writing :is(input,textarea,select):focus {outline:1px solid #a67c9f;background-color:#fff6de75}
+.notebook-writing .form-grid label {min-width:0}
+.journal-location {
+  position:relative;min-width:0;grid-column:1/-1;margin:.15rem 0 .4rem;padding:0 0 .16rem;
+  border:0;border-bottom:1px solid #b18a5d53;
+}
+.journal-location legend {padding:0}
+.location-row {display:flex;align-items:center;gap:.6rem}
+.location-row label {flex:1;min-width:0;margin-bottom:0}
+.location-row .locate-me {font-size:.78rem;white-space:nowrap;line-height:1.3;min-height:34px;color:#76527b}
+.location-status:empty {display:none}
+.location-status {font-size:.72rem;line-height:1.45;margin:.2rem 0;color:#6d533e}
+.location-clear[hidden] {display:none}
+.location-clear {font-size:.74rem;min-height:32px}
+.journal-landmarks {margin:.24rem 0}
+.journal-landmarks summary {font-size:.75rem;color:#6d523c;line-height:1.45}
+.journal-landmarks label {margin-bottom:0!important}
+.journal-landmarks select {font-size:.78rem!important}
+.surface-home:not(.surface-collection) {
+  background-image:
+    radial-gradient(ellipse at 46% 38%,#ffe7bd13,#aa70463a),
+    url(art/surfaces/wall-header.webp),
+    url(art/surfaces/bricks.webp);
+}
+.memory-wall {position:relative;isolation:isolate}
+.memory-wall::after {
+  content:'';position:absolute;pointer-events:none;z-index:-1;left:-1rem;bottom:-.3rem;
+  width:clamp(125px,30vw,277px);height:clamp(107px,25vw,210px);
+  transform:rotate(-4deg);opacity:.32;filter:blur(.6px);
+  background:url(art/materials/wall-ivy.webp) bottom left/contain no-repeat;
+}
+.memory-wall .polaroid,.shelf-grid.cabinet-prints .polaroid {
+  border-color:#b8956c;background:radial-gradient(ellipse at 47% 21%,#fff2ce23,transparent 66%),
+    #f7e6c3 url(art/surfaces/paper.webp) center/220px auto;
+  box-shadow:0 2px 5px #6b412c35,0 6px 12px #70402933;
+}
+.print-back::before {background-image:url(art/materials/painterly-clip.webp)}
+.memory-wall .print-tools > a,.memory-related a {color:#674b37}
+.memory-wall .print-title,.memory-wall .print-excerpt {font-family:"KaiTi","Kaiti SC",var(--title-face)}
+.wood-shelf.cabinet .cabinet-headboard,.wood-shelf.cabinet .cabinet-plinth {
+  position:relative;background:center / 100% 100% no-repeat;pointer-events:none;
+}
+.wood-shelf.cabinet .cabinet-headboard {
+  height:clamp(55px,16vw,112px);background-image:url(art/materials/shelf-crown.webp);
+  margin-bottom:-1px;
+}
+.wood-shelf.cabinet .cabinet-plinth {
+  height:clamp(23px,6vw,49px);background-image:url(art/materials/shelf-base.webp);
+  margin-top:-1px;
+}
+.wood-shelf.cabinet .cabinet-bay {
+  padding:clamp(.8rem,3.1vw,1.65rem) 8.4% clamp(.82rem,3vw,1.6rem);
+}
+.wood-shelf.cabinet .cabinet-bay::before {
+  background-image:url(art/materials/shelf-tier.webp);inset:-1px 0;
+  height:auto;filter:none;
+}
+.wood-shelf.cabinet .cabinet-headboard + .cabinet-bay::before,
+.wood-shelf.cabinet .cabinet-prints .cabinet-bay:first-child::before {
+  background-image:url(art/materials/shelf-lit.webp);
+}
+.surface-badges .cabinet-heading,.surface-collection .cabinet-heading {
+  margin-bottom:clamp(-2.3rem,-5.9vw,-.95rem);
+}
+.surface-badges .cabinet-heading h2,.surface-collection .cabinet-heading h2 {
+  text-shadow:0 1px 1px #fff1d4;filter:drop-shadow(0 3px 4px #4f2b194d);
+}
+.surface-badges .cabinet,.surface-collection .cabinet {padding-bottom:2.6rem}
+.surface-badges .cabinet::before,.surface-collection .cabinet::before,
+.surface-badges .cabinet::after,.surface-collection .cabinet::after {bottom:.45rem;opacity:.9}
+.wood-shelf.cabinet .badge-icon img {filter:drop-shadow(0 2px 2px #39201570)}
+.atlas-tools {position:relative;z-index:3}
+.atlas-head .atlas-feature img {opacity:.43;filter:saturate(.8) blur(.45px)}
+.atlas-campus-menu {position:relative;min-width:0;margin:0}
+.atlas-campus-menu summary {
+  display:flex;align-items:center;justify-content:center;gap:.22rem;padding:.44rem .45rem;
+  min-height:42px;border:0;border-radius:17px 13px 16px 12px;
+  color:#fff1d9;background:#845777 url(art/surfaces/plum-brush.webp) center/120% 118% no-repeat;
+  box-shadow:inset 0 0 0 1px #e5ba9c57,0 4px 7px #643d4e30;
+  font:700 .91rem/1.4 "KaiTi","Kaiti SC",var(--title-face);
+  white-space:nowrap; list-style:none;
+}
+.atlas-campus-menu summary::-webkit-details-marker {display:none}
+.atlas-campus-menu summary .mini-icon {margin:0;filter:brightness(0) invert(96%)}
+.campus-arrow {display:block;width:7px;height:7px;border-right:1px solid;border-bottom:1px solid;transform:rotate(45deg);margin:-3px 0 0 .12rem}
+.atlas-campus-menu[open] .campus-arrow {transform:rotate(225deg);margin:.17rem 0 0 .12rem}
+.campus-options {
+  position:absolute;z-index:4;top:calc(100% + .34rem);left:0;min-width:calc(100% + .48rem);
+  padding:.3rem .32rem;border:1px solid #ba9566;border-radius:10px 8px 9px 8px;
+  background:#f6e3c1 url(art/surfaces/paper.webp) center/190px auto;
+  box-shadow:0 5px 10px #74503342;
+}
+.campus-options a {
+  display:flex;align-items:center;gap:.25rem;white-space:nowrap;text-decoration:none;
+  color:#63432e;padding:.35rem .32rem;border-radius:5px;font-size:.86rem;
+}
+.campus-options a[aria-current],.campus-options a:hover {background:#d8b8cc77;color:#634567}
+.atlas-query {
+  background:#fbebc9c9;border-color:#c5a679;
+  box-shadow:0 2px 5px #78513827,inset 0 0 0 1px #fff3d37c;
+}
+.atlas-categories {border-color:#c9ad825e; background-color:#f5e2bead;box-shadow:0 3px 8px #7d50321d}
+.surface-explore .atlas-grid .landmark-card {
+  border-color:#c5a57b80;
+  background:#f7e4bf url(art/surfaces/paper.webp) center/260px auto;
+  box-shadow:0 2px 3px #7d502e29,0 5px 10px #805d3828;
+}
+.atlas-grid .atlas-cover img {filter:saturate(.92)}
+.community-print {
+  border-color:#c4a4779e;
+  background:radial-gradient(ellipse at 40% 20%,#fff0cb00 36%,#e0bc7a4f),
+    #fbefd2 url(art/surfaces/paper.webp) center/234px auto;
+  box-shadow:0 2px 4px #7d502f35,0 6px 9px #80573d29;
+}
+.community-image img {filter:saturate(.9);border-radius:3px}
+.community-copy p {font-family:"KaiTi","Kaiti SC",var(--title-face)}
+.community-print .community-author span {background:#e7c6a896}
+.surface-feed .feed-heading {padding-top:.38rem}
+.feed-controls .subnav {background:#f7e5bfa8;box-shadow:0 2px 5px #75503225;border-color:#c9a97485}
+@media(max-width:620px) {
+   .surface-landing .strip-section::before,.surface-landing .strip-section::after {width:43%;height:clamp(126px,37vw,220px);bottom:3.15rem;opacity:.65}
+  .surface-landing .photo-strip.has-fan {--fan-card:clamp(125px,47vw,194px);padding-top:1.45rem;padding-bottom:1.05rem}
+  .journal-cover::before {right:.7rem}
+  .journal-cover-page {min-height:clamp(457px,72svh,595px)}
+  .notebook {padding:.4rem .43rem .75rem;border-radius:9px 13px 9px 10px}
+  .notebook-photo,.notebook-writing {
+    background-color:transparent;border-radius:0;
+    background-image:radial-gradient(ellipse at 31% 22%,#fff1d65c,transparent 77%);
+  }
+  .notebook-writing {background-image:url(art/materials/journal-page.webp);background-position:center bottom;background-size:100% auto;background-repeat:no-repeat}
+  .notebook-photo::after {top:auto;bottom:.05rem;opacity:.55}
+  .notebook::before {top:-.75rem;right:.44rem;width:35px;height:43px}
+  .community-wall.community-masonry {
+    grid-template-columns:minmax(0,1.54fr) minmax(0,1fr);grid-auto-flow:dense;grid-auto-rows:1px;
+    gap:0 .54rem;align-items:start;padding:.18rem .15rem .47rem;
+  }
+  .community-wall.community-masonry .community-print:nth-child(n) {
+    grid-column:1;transform:rotate(-3deg);margin:0;
+  }
+  .community-wall.community-masonry .community-print:nth-child(2n) {
+    grid-column:2;transform:translateY(9px) rotate(3.4deg);margin:0;
+  }
+  .community-wall.community-masonry .community-print:nth-child(4n+3) {transform:rotate(-1.85deg)}
+  .community-wall.community-masonry .community-print:nth-child(4n) {transform:translate(-4px,-6px) rotate(4deg);z-index:2}
+  .community-wall.community-masonry .community-print:nth-child(2n+1) .community-image img {aspect-ratio:1.23}
+  .community-wall.community-masonry .community-print:nth-child(2n) .community-image img {aspect-ratio:.81}
+  .community-wall.community-masonry .community-print:nth-child(4n+3) .community-image img {aspect-ratio:1.05}
+  .community-wall.community-masonry .community-print:nth-child(4n) .community-image img {aspect-ratio:.71}
+}
+@media (prefers-reduced-motion:reduce) {
+  .surface-landing .photo-strip.has-fan .strip-photo {transition:none}
+}

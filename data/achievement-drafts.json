@@ -1,0 +1,18 @@
+[
+ ["north","初识南大","确认一张记录北大楼的照片。","楼","landmark",1,"北大楼",false],
+ ["sunset","追光者","确认一张校园晚霞照片。","霞","scene",1,"夕阳晚霞",false],
+ ["snow","雪落南雍","确认一张校园雪景照片。","雪","scene",1,"雪景",false],
+ ["night","与夜色同行","确认一张校园夜景照片。","夜","scene",1,"夜色",false],
+ ["places3","初访三景","确认三个不同景观的照片。","迹","places",3,null,false],
+ ["places10","寻迹南雍","确认十处不同景观的照片。","迹","places",10,null,false],
+ ["places15","校园拾景","确认十五处不同景观的照片。","迹","places",15,null,false],
+ ["campuses","跨越山海","记录三个不同校区的有效景观。","行","campuses",3,null,false],
+ ["first-memory","第一页","保存第一份校园记忆。","记","memories",1,null,false],
+ ["ten-memories","十页手账","保存十份不同记忆。","记","memories",10,null,false],
+ ["hundred","时光收藏家","保存一百份不同记忆。","册","memories",100,null,false],
+ ["discovery","美好发现者","有一条新景观投稿通过审核。","新","discovery",1,null,false],
+ ["designer","成就设计师","有一项公共成就通过审核并发布。","笔","designer",1,null,false],
+ ["seasons","南雍四季","同一景观留下春、夏、秋、冬四条有效照片记忆。","季","seasons",4,null,true],
+ ["rain","雨后的南大","确认一张校园雨景照片。","雨","scene",1,"雨景",true],
+ ["library","书页之间","确认一张杜厦图书馆照片。","书","landmark",1,"杜厦图书馆",false]
+]

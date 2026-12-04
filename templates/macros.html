@@ -1,0 +1,44 @@
+{% macro icon(name, css='') -%}
+<img class="mini-icon{% if css %} {{ css }}{% endif %}" src="{{ url_for('static',filename='art/icons/' ~ name ~ '.webp') }}" width="100" height="100" alt="" aria-hidden="true" draggable="false">
+{%- endmacro %}
+{% macro avatar(uid, choice, custom=false, css='') -%}
+<img class="account-avatar{% if css %} {{ css }}{% endif %}" src="{{ url_for('account_avatar',uid=uid) if custom else url_for('static',filename='art/identity/avatar-' ~ choice ~ '.webp') }}" alt="" width="64" height="64" draggable="false">
+{%- endmacro %}
+{% macro csrf() %}<input type="hidden" name="csrf" value="{{ g.csrf }}">{% endmacro %}
+{% macro card(r) %}<article class="memory-row">{% if r.cover %}<a class="memory-photo" href="{{ url_for('memory',mid=r.id) }}"><img src="{{ url_for('photo',pid=r.cover) }}" alt="" loading="lazy"></a>{% endif %}<div><div class="meta">{{ r.happened or '日期待补充' }}{% if r.location %}　{{ r.location }}{% endif %}{% if r.mood %}　{{ r.mood }}{% endif %}{% if r.favorite %}　★{% endif %}</div><h3><a href="{{ url_for('memory',mid=r.id) }}">{{ r.title or '未命名记忆' }}</a></h3>{% if r.body %}<p class="excerpt">{{ r.body }}</p>{% endif %}</div></article>{% endmacro %}
+{% macro rule_fields(choices,scenes,data={}) %}
+<div class="form-grid"><label>规则模板<select name="rule">{% for key,name in rules.items() %}<option value="{{ key }}" {% if data.get('rule')==key %}selected{% endif %}>{{ name }}</option>{% endfor %}</select></label><label>目标数量<input name="threshold" type="number" min="1" max="1000" value="{{ data.get('threshold',1) }}" required></label>
+<label>限定景观<select name="landmark"><option value="">请选择</option>{% for p in choices %}<option value="{{ p.id }}" {% if data.get('landmark')==p.id %}selected{% endif %}>{{ p.name }} · {{ p.campus }}</option>{% endfor %}</select></label><label>限定场景<select name="tag"><option value="">请选择</option>{% for t in scenes %}<option value="{{ t.id }}" {% if data.get('tag')==t.id %}selected{% endif %}>{{ t.name }}</option>{% endfor %}</select></label><label>开始日期<input name="start" type="date" value="{{ data.get('start') or '' }}"></label><label>结束日期<input name="end" type="date" value="{{ data.get('end') or '' }}"></label><label>图标<input name="icon" maxlength="12" value="{{ data.get('icon','✦') }}"></label><label class="check"><input type="checkbox" name="hidden" value="yes" {% if data.get('hidden') %}checked{% endif %}>解锁前隐藏</label></div>
+{% endmacro %}
+
+{% macro memory_header(section, show_tabs=true) %}
+<header class="page-heading memory-heading"><h1>我的记忆</h1><p>那些被珍藏的南大时光</p>
+{% if show_tabs %}{{ memory_tabs(section, include_wall=false, show_dates=true) }}{% endif %}</header>
+{% endmacro %}
+
+{% macro memory_tabs(section, include_wall=true, show_dates=false) %}
+<nav class="subnav{% if show_dates %} cabinet-navigation{% elif not include_wall %} wall-section-links{% endif %}" aria-label="我的记忆板块">
+{% if show_dates %}<a href="{{ url_for('home',anniversary=1) }}">{{ icon('calendar') }}那一天</a><a class="cabinet-month" href="{{ url_for('home',period=journal_today.strftime('%Y-%m')) }}" aria-label="回到{{ journal_today.year }}年{{ journal_today.month }}月记忆墙">{{ journal_today.year }}年{{ journal_today.month }}月</a>{% elif include_wall %}<a href="{{ url_for('home') }}" {% if section=='wall' %}aria-current="page"{% endif %}>{{ icon('poster') }}记忆墙</a>{% endif %}
+<a href="{{ url_for('home',favorite=1) }}" {% if section=='favorite' %}aria-current="page"{% endif %}>{{ icon('bookmark') }}收藏</a>
+<a href="{{ url_for('badges') }}" {% if section=='badges' %}aria-current="page"{% endif %}>{{ icon('ribbon') }}成就</a>
+</nav>
+{% endmacro %}
+
+{% macro polaroid(r, archive=false, is_new=false, pinned=false) %}
+<article class="polaroid{% if is_new %} pin-new{% endif %}{% if pinned %} is-pinned{% endif %}" {% if is_new %}data-new-memory{% endif %}>
+{% if is_new or pinned %}<span class="pushpin" aria-hidden="true"></span>{% endif %}
+<div class="print-flip">
+<button type="button" class="print-face" data-flip aria-expanded="false" aria-controls="print-back-{{ r.id }}" aria-label="翻看{{ r.title or '未命名记忆' }}">
+{% if r.cover %}<img src="{{ url_for('photo',pid=r.cover) }}" alt="" loading="{{ 'eager' if is_new or pinned else 'lazy' }}">{% else %}<span class="word-photo"><span>{{ r.body|truncate(90) or '纸上记忆' }}</span></span>{% endif %}
+<span class="print-title"><span>{{ r.title or r.happened or '未命名记忆' }}</span>{{ icon('flip','flip-cue') }}</span></button>
+<div class="print-back" id="print-back-{{ r.id }}" inert>
+<div class="print-metadata meta"><span>{{ icon('calendar') }}{{ r.happened or '日期待补充' }}</span>{% if r.location %}<span>{{ icon('pin') }}{{ r.location }}</span>{% endif %}</div>
+<p class="print-excerpt">{{ r.body|truncate(100) or '这一页收着一段没有写下来的故事。' }}</p>
+<button class="text" type="button" data-flip aria-label="翻回照片">{{ icon('flip') }}翻回照片</button></div>
+</div>
+<div class="print-tools">
+<a href="{{ url_for('memory',mid=r.id,from_view='favorites' if archive else none, back_period=request.args.get('period')) }}">{{ icon('journal') }}<span>查看记录</span></a>
+<form method="post" action="{{ url_for('memory_action',mid=r.id,action='favorite') }}">{{ csrf() }}<input type="hidden" name="return_path" value="{{ request.full_path.rstrip('?') }}"><button type="submit" class="text star{% if r.favorite %} starred{% endif %}" aria-label="{{ '取消收藏' if r.favorite else '收藏记忆' }}" aria-pressed="{{ 'true' if r.favorite else 'false' }}">{{ icon('star-on' if r.favorite else 'star') }}</button></form>
+</div>
+{% if is_new %}<span class="paper-label">新记录</span>{% elif pinned %}<span class="paper-label">置顶</span>{% endif %}</article>
+{% endmacro %}

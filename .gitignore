@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+.runtime/
+.env
+.env.*
+*.zip
+*.log
+*.bak
+*.mdf
+*.ldf
+*.trn
+*.docx
+*.dif
+/图鉴候选-待标注.jpg
+/docs/*
+!/docs/成就审核清单.md

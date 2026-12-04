@@ -1,0 +1,1 @@
+{% extends 'base.html' %}{% block main %}<section class="empty"><h1>{{ code }}</h1><p>{{ message or {400:'提交内容有误，请返回检查。',403:'当前账号没有访问权限。',404:'没有找到这项内容。',409:'数据重复或关联无效，请返回调整。',413:'上传内容超过大小限制。'}.get(code,'暂时无法处理请求。') }}</p><a href="{{ url_for('home') }}">回到我的记忆</a></section>{% endblock %}

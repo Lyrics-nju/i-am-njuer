@@ -1,0 +1,592 @@
+[
+  {
+    "campus": "仙林",
+    "name": "方肇周体育馆",
+    "caption": "晚霞下的红色馆体",
+    "width": 1024,
+    "height": 576,
+    "thumbnail": "r5-gymofficial1.webp"
+  },
+  {
+    "campus": "仙林",
+    "name": "方肇周体育馆",
+    "caption": "蓝天下的主入口",
+    "width": 1024,
+    "height": 683,
+    "thumbnail": "r5-gymnh.webp"
+  },
+  {
+    "campus": "鼓楼",
+    "name": "东大楼",
+    "caption": "从北园草坪看东大楼",
+    "width": 1152,
+    "height": 864,
+    "thumbnail": "r5-east1.webp"
+  },
+  {
+    "campus": "鼓楼",
+    "name": "东大楼",
+    "caption": "秋色里的东大楼正面",
+    "width": 1152,
+    "height": 863,
+    "thumbnail": "r5-east2.webp"
+  },
+  {
+    "campus": "鼓楼",
+    "name": "东大楼",
+    "caption": "空中看东大楼和草坪",
+    "width": 1152,
+    "height": 864,
+    "thumbnail": "r5-east5.webp"
+  },
+  {
+    "campus": "鼓楼",
+    "name": "西大楼",
+    "caption": "绿荫里的西大楼入口",
+    "width": 1152,
+    "height": 863,
+    "thumbnail": "r5-west1.webp"
+  },
+  {
+    "campus": "鼓楼",
+    "name": "西大楼",
+    "caption": "斜阳照亮西大楼屋顶",
+    "width": 480,
+    "height": 348,
+    "thumbnail": "r5-west2.webp"
+  },
+  {
+    "campus": "鼓楼",
+    "name": "西大楼",
+    "caption": "西大楼与北园航拍",
+    "width": 1152,
+    "height": 864,
+    "thumbnail": "r5-west4.webp"
+  },
+  {
+    "campus": "仙林",
+    "name": "二源广场",
+    "caption": "蓝天下的广场与杜厦图书馆",
+    "width": 1152,
+    "height": 863,
+    "thumbnail": "r5-square2.webp"
+  },
+  {
+    "campus": "仙林",
+    "name": "二源广场",
+    "caption": "夜色中的南京大学鼎",
+    "width": 1024,
+    "height": 628,
+    "thumbnail": "r5-nh2.webp"
+  },
+  {
+    "campus": "仙林",
+    "name": "仙林校园全景",
+    "caption": "航拍仙林校园与远山",
+    "width": 1024,
+    "height": 636,
+    "thumbnail": "r5-nh4.webp"
+  },
+  {
+    "campus": "仙林",
+    "name": "仙林校园全景",
+    "caption": "夕照中的校园中轴",
+    "width": 1024,
+    "height": 411,
+    "thumbnail": "r5-nh15.webp"
+  },
+  {
+    "campus": "仙林",
+    "name": "左涤江天文台",
+    "caption": "隔着金色林海望天文台",
+    "width": 1024,
+    "height": 576,
+    "thumbnail": "r5-nh13.webp"
+  },
+  {
+    "campus": "仙林",
+    "name": "行政南楼",
+    "caption": "春夏树影里的行政南楼",
+    "width": 1024,
+    "height": 828,
+    "thumbnail": "r5-nh16.webp"
+  },
+  {
+    "campus": "鼓楼",
+    "name": "北大楼",
+    "width": 1080,
+    "height": 606,
+    "year": "2026",
+    "caption": "银杏树下望北大楼",
+    "feature": true,
+    "thumbnail": "r4-a19.webp"
+  },
+  {
+    "campus": "鼓楼",
+    "name": "北大楼",
+    "width": 1080,
+    "height": 720,
+    "year": "2026",
+    "caption": "秋叶与屋脊上的红星",
+    "feature": false,
+    "thumbnail": "r4-a8.webp"
+  },
+  {
+    "campus": "鼓楼",
+    "name": "北大楼",
+    "width": 1080,
+    "height": 914,
+    "year": "",
+    "caption": "冬雪覆瓦",
+    "feature": false,
+    "thumbnail": "r4-gulou4.webp"
+  },
+  {
+    "campus": "仙林",
+    "name": "杜厦图书馆",
+    "width": 1080,
+    "height": 719,
+    "year": "2026",
+    "caption": "桂花开在图书馆前",
+    "feature": false,
+    "thumbnail": "r4-a5.webp"
+  },
+  {
+    "campus": "鼓楼",
+    "name": "汉口路校门",
+    "width": 1080,
+    "height": 768,
+    "year": "",
+    "caption": "从汉口路看校门",
+    "feature": false,
+    "thumbnail": "r4-gulou2.webp"
+  },
+  {
+    "campus": "鼓楼",
+    "name": "二源壁",
+    "width": 662,
+    "height": 434,
+    "year": "",
+    "caption": "树荫下的二源壁",
+    "feature": false,
+    "thumbnail": "r4-wallpost1.webp"
+  },
+  {
+    "campus": "鼓楼",
+    "name": "二源壁",
+    "width": 774,
+    "height": 517,
+    "year": "",
+    "caption": "雪后金陵大学堂题刻",
+    "feature": false,
+    "thumbnail": "r4-wallpost2.webp"
+  },
+  {
+    "campus": "鼓楼",
+    "name": "二源壁",
+    "width": 1152,
+    "height": 731,
+    "year": "",
+    "caption": "冬日的两江师范学堂题刻",
+    "feature": false,
+    "thumbnail": "r4-wall4.webp"
+  },
+  {
+    "campus": "鼓楼",
+    "name": "百年大鼎",
+    "width": 1152,
+    "height": 768,
+    "year": "",
+    "caption": "秋色中的百年鼎",
+    "feature": false,
+    "thumbnail": "r4-ding2.webp"
+  },
+  {
+    "campus": "鼓楼",
+    "name": "百年大鼎",
+    "width": 1152,
+    "height": 768,
+    "year": "",
+    "caption": "红枫映衬下的百年鼎",
+    "feature": false,
+    "thumbnail": "r4-ding3.webp"
+  },
+  {
+    "campus": "鼓楼",
+    "name": "百年大鼎",
+    "width": 1152,
+    "height": 732,
+    "year": "",
+    "caption": "北园铜鼎广场",
+    "feature": false,
+    "thumbnail": "r4-ding1.webp"
+  },
+  {
+    "campus": "鼓楼",
+    "name": "小礼堂（钟亭）",
+    "width": 1152,
+    "height": 768,
+    "year": "",
+    "caption": "林荫中的小礼堂",
+    "feature": false,
+    "thumbnail": "r4-smallhall2.webp"
+  },
+  {
+    "campus": "鼓楼",
+    "name": "小礼堂（钟亭）",
+    "width": 1152,
+    "height": 768,
+    "year": "",
+    "caption": "小礼堂拱窗和入口",
+    "feature": false,
+    "thumbnail": "r4-smallhall6.webp"
+  },
+  {
+    "campus": "鼓楼",
+    "name": "小礼堂（钟亭）",
+    "width": 496,
+    "height": 775,
+    "year": "",
+    "caption": "钟亭下望拱门",
+    "feature": false,
+    "thumbnail": "r4-gulou10.webp"
+  },
+  {
+    "campus": "鼓楼",
+    "name": "大礼堂",
+    "width": 1080,
+    "height": 657,
+    "year": "",
+    "caption": "从空中俯瞰礼堂",
+    "feature": false,
+    "thumbnail": "r4-auditorium2.webp"
+  },
+  {
+    "campus": "鼓楼",
+    "name": "大礼堂",
+    "width": 1080,
+    "height": 583,
+    "year": "",
+    "caption": "叶影里的大礼堂",
+    "feature": false,
+    "thumbnail": "r4-auditorium5.webp"
+  },
+  {
+    "campus": "鼓楼",
+    "name": "大礼堂",
+    "width": 1080,
+    "height": 721,
+    "year": "",
+    "caption": "青砖与飞檐",
+    "feature": false,
+    "thumbnail": "r4-auditorium8.webp"
+  },
+  {
+    "campus": "鼓楼",
+    "name": "赛珍珠纪念馆",
+    "width": 1080,
+    "height": 720,
+    "year": "",
+    "caption": "故居与院中雕像",
+    "feature": false,
+    "thumbnail": "r4-gulou13.webp"
+  },
+  {
+    "campus": "浦口",
+    "name": "科学会堂",
+    "width": 1152,
+    "height": 648,
+    "year": "",
+    "caption": "科学会堂正面",
+    "feature": true,
+    "thumbnail": "r4-science1.webp"
+  },
+  {
+    "campus": "浦口",
+    "name": "思源图书馆",
+    "width": 1152,
+    "height": 648,
+    "year": "",
+    "caption": "从广场望向思源图书馆",
+    "feature": false,
+    "thumbnail": "r4-siyuan1.webp"
+  },
+  {
+    "campus": "仙林",
+    "name": "行政南楼",
+    "width": 1152,
+    "height": 746,
+    "year": "",
+    "caption": "蓝天下的行政南楼",
+    "feature": false,
+    "thumbnail": "r4-administration2.webp"
+  },
+  {
+    "campus": "仙林",
+    "name": "行政南楼",
+    "width": 1152,
+    "height": 617,
+    "year": "",
+    "caption": "向中央塔楼望去",
+    "feature": false,
+    "thumbnail": "r4-administration3.webp"
+  },
+  {
+    "campus": "苏州",
+    "name": "苏州校区图书馆",
+    "width": 1024,
+    "height": 768,
+    "year": "2025",
+    "caption": "落地窗旁的阅读空间",
+    "feature": false,
+    "thumbnail": "r4-suzlib2.webp"
+  },
+  {
+    "campus": "仙林",
+    "name": "香雪海",
+    "width": 667,
+    "height": 1152,
+    "year": "",
+    "caption": "月洞窗与连廊",
+    "feature": false,
+    "thumbnail": "r4-plum6.webp"
+  },
+  {
+    "campus": "仙林",
+    "name": "香雪海",
+    "width": 750,
+    "height": 1125,
+    "year": "",
+    "caption": "灯光映在桥与水面上",
+    "feature": false,
+    "thumbnail": "r4-plum10.webp"
+  },
+  {
+    "campus": "仙林",
+    "name": "香雪海",
+    "width": 750,
+    "height": 545,
+    "year": "",
+    "caption": "夜里的园亭",
+    "feature": false,
+    "thumbnail": "r4-plum11.webp"
+  },
+  {
+    "campus": "鼓楼",
+    "name": "鼓楼校园风光",
+    "width": 1080,
+    "height": 608,
+    "year": "",
+    "caption": "樱花小径",
+    "feature": false,
+    "thumbnail": "r4-seasons3.webp"
+  },
+  {
+    "campus": "鼓楼",
+    "name": "鼓楼校园风光",
+    "width": 1080,
+    "height": 608,
+    "year": "",
+    "caption": "春日三江路",
+    "feature": false,
+    "thumbnail": "r4-seasons2.webp"
+  },
+  {
+    "campus": "仙林",
+    "name": "仙林校园风光",
+    "width": 640,
+    "height": 480,
+    "year": "",
+    "caption": "树荫与栏杆",
+    "feature": false,
+    "thumbnail": "r4-seasons13.webp"
+  },
+  {
+    "campus": "仙林",
+    "name": "仙林校园风光",
+    "width": 640,
+    "height": 854,
+    "year": "",
+    "caption": "楼宇边的云光",
+    "feature": false,
+    "thumbnail": "r4-seasons15.webp"
+  },
+  {
+    "campus": "仙林",
+    "name": "仙林校园风光",
+    "width": 748,
+    "height": 1122,
+    "year": "",
+    "caption": "檐下红枫",
+    "feature": false,
+    "thumbnail": "r4-seasons18.webp"
+  },
+  {
+    "campus": "鼓楼",
+    "name": "北大楼",
+    "caption": "绿荫与蓝天",
+    "width": 720,
+    "height": 555,
+    "thumbnail": "e11.webp"
+  },
+  {
+    "campus": "鼓楼",
+    "name": "北大楼",
+    "caption": "银杏与楼角",
+    "width": 969,
+    "height": 1152,
+    "thumbnail": "a-north.webp"
+  },
+  {
+    "campus": "鼓楼",
+    "name": "北大楼",
+    "caption": "绿荫里的塔楼",
+    "width": 649,
+    "height": 1152,
+    "thumbnail": "e0.webp"
+  },
+  {
+    "campus": "鼓楼",
+    "name": "汉口路校门",
+    "caption": "晴日校门",
+    "feature": false,
+    "width": 720,
+    "height": 572,
+    "thumbnail": "e1.webp"
+  },
+  {
+    "campus": "鼓楼",
+    "name": "校史博物馆",
+    "caption": "北园树影",
+    "feature": false,
+    "width": 720,
+    "height": 540,
+    "thumbnail": "e4.webp"
+  },
+  {
+    "campus": "鼓楼",
+    "name": "校史博物馆",
+    "caption": "青藤覆墙",
+    "feature": false,
+    "width": 1152,
+    "height": 793,
+    "thumbnail": "e5.webp"
+  },
+  {
+    "campus": "仙林",
+    "name": "杜厦图书馆",
+    "caption": "花开时的杜厦",
+    "feature": false,
+    "width": 1080,
+    "height": 721,
+    "thumbnail": "w3.webp"
+  },
+  {
+    "campus": "仙林",
+    "name": "杜厦图书馆",
+    "caption": "春日花坛",
+    "feature": false,
+    "width": 1080,
+    "height": 720,
+    "thumbnail": "w2.webp"
+  },
+  {
+    "campus": "仙林",
+    "name": "杜厦图书馆",
+    "caption": "傍晚的图书馆",
+    "feature": true,
+    "width": 1152,
+    "height": 755,
+    "thumbnail": "a-lib.webp"
+  },
+  {
+    "campus": "仙林",
+    "name": "仙林校门",
+    "caption": "空中看仙林校门",
+    "feature": false,
+    "width": 720,
+    "height": 405,
+    "thumbnail": "e2.webp"
+  },
+  {
+    "campus": "仙林",
+    "name": "香雪海",
+    "caption": "梅花与亭檐",
+    "feature": false,
+    "width": 1152,
+    "height": 768,
+    "thumbnail": "e3.webp"
+  },
+  {
+    "campus": "仙林",
+    "name": "尚园樱花",
+    "caption": "尚园春日",
+    "feature": false,
+    "width": 864,
+    "height": 1152,
+    "thumbnail": "w6.webp"
+  },
+  {
+    "campus": "仙林",
+    "name": "左涤江天文台",
+    "caption": "从林间望天文台",
+    "feature": false,
+    "width": 1152,
+    "height": 767,
+    "thumbnail": "a-observatory.webp"
+  },
+  {
+    "campus": "浦口",
+    "name": "南大之星",
+    "caption": "草坪一侧的南大之星",
+    "feature": true,
+    "width": 1152,
+    "height": 768,
+    "thumbnail": "e8.webp"
+  },
+  {
+    "campus": "苏州",
+    "name": "苏州校园风光",
+    "caption": "西区秋日",
+    "feature": true,
+    "width": 750,
+    "height": 500,
+    "thumbnail": "s2.webp"
+  },
+  {
+    "campus": "苏州",
+    "name": "苏州校园风光",
+    "caption": "西区建筑与草坪",
+    "feature": false,
+    "width": 750,
+    "height": 262,
+    "thumbnail": "s3.webp"
+  },
+  {
+    "campus": "苏州",
+    "name": "苏州校园风光",
+    "caption": "晴日建筑",
+    "feature": false,
+    "width": 750,
+    "height": 500,
+    "thumbnail": "s8.webp"
+  },
+  {
+    "campus": "苏州",
+    "name": "苏州校园风光",
+    "caption": "春日校园",
+    "feature": false,
+    "width": 1152,
+    "height": 768,
+    "thumbnail": "e7.webp"
+  },
+  {
+    "campus": "苏州",
+    "name": "苏州校园风光",
+    "caption": "从连廊望向庭院",
+    "feature": false,
+    "width": 1152,
+    "height": 863,
+    "thumbnail": "e12.webp"
+  }
+]

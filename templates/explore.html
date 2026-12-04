@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% from 'macros.html' import icon with context %}
+{% set category_icons={'历史建筑':'building','校园建筑':'building','科研建筑':'compass','校园风光':'sun','自然景观':'sun','学习空间':'book','纪念景观':'ribbon','体育场馆':'compass'} %}
+{% block main %}
+<section class="atlas-head{% if featured_photo %} atlas-head--pictured{% endif %}">
+  <div class="atlas-heading-copy"><h1>探索校园</h1><p>从熟悉的楼，到还没走过的小路。</p></div>
+  {% if featured_photo %}<a class="atlas-feature" href="{{ url_for('landmark',lid=featured.id) }}" aria-label="查看{{ featured.name }}照片"><img src="{{ atlas_photo_url(featured_photo) }}" alt="{{ featured.name }}" width="{{ featured_photo.width }}" height="{{ featured_photo.height }}" fetchpriority="high"><span>{{ featured.name }}</span></a>{% endif %}
+</section>
+<form class="atlas-tools" method="get" data-auto-submit>
+  {% if filters.get('category') %}<input type="hidden" name="category" value="{{ filters['category'] }}">{% endif %}
+  <div class="atlas-search-row">
+    {% set campus_query=dict(q=filters.get('q'),category=filters.get('category'),season=filters.get('season'),visited=filters.get('visited'),saved=filters.get('saved')) %}
+    <input type="hidden" name="campus" value="{{ filters.get('campus','') }}">
+    <details class="atlas-campus-menu" data-campus-menu>
+      <summary aria-label="选择校区">{{ icon('nav-atlas') }}<span>{{ filters['campus'] ~ '校区' if filters.get('campus') else '全部校区' }}</span><span class="campus-arrow" aria-hidden="true"></span></summary>
+      <div class="campus-options">
+      {% for c in [''] + campuses %}
+        <a href="{{ url_for('explore',campus=c or none,**campus_query) }}" data-campus-value="{{ c }}" {% if filters.get('campus','')==c %}aria-current="true"{% endif %}>{{ icon('building' if c else 'compass') }}{{ c ~ '校区' if c else '全部校区' }}</a>
+      {% endfor %}
+      </div>
+    </details>
+    <div class="atlas-query"><label>{{ icon('search') }}<span class="sr-only">搜索景观</span><input name="q" value="{{ filters.get('q','') }}" placeholder="搜索地标、地点"></label><button class="text" aria-label="搜索景观">搜索</button></div>
+  </div>
+  <div class="atlas-tool-row">
+    <details class="atlas-more" {% if filters.get('season') or filters.get('visited') or filters.get('saved') %}open{% endif %}>
+      <summary>{{ icon('layers') }}更多筛选</summary>
+      <div class="atlas-more-fields">
+        <label>观赏季节<select name="season"><option value="">不限</option>{% for c in ['春','夏','秋','冬'] %}<option {% if filters.get('season')==c %}selected{% endif %}>{{ c }}</option>{% endfor %}</select></label>
+        {% if g.user %}<label>探索状态<select name="visited"><option value="">不限</option><option value="yes" {% if filters.get('visited')=='yes' %}selected{% endif %}>已记录</option><option value="no" {% if filters.get('visited')=='no' %}selected{% endif %}>尚未记录</option></select></label><label class="check"><input type="checkbox" name="saved" value="1" {% if filters.get('saved') %}checked{% endif %}>仅收藏</label>{% endif %}
+        <button>应用筛选</button>
+      </div>
+    </details>
+  </div>
+</form>
+{% set criteria=dict(campus=filters.get('campus'),q=filters.get('q'),season=filters.get('season'),visited=filters.get('visited'),saved=filters.get('saved')) %}
+<nav class="atlas-categories" aria-label="景观类型" data-drag>
+  <a href="{{ url_for('explore',**criteria) }}" {% if not filters.get('category') %}aria-current="page"{% endif %}>{{ icon('poster') }}全部类型</a>
+  {% for c in categories %}<a href="{{ url_for('explore',category=c,**criteria) }}" {% if filters.get('category')==c %}aria-current="page"{% endif %}>{{ icon(category_icons.get(c,'pin')) }}{{ c }}</a>{% endfor %}
+</nav>
+<h2 class="sr-only" id="atlas-results">校园景观（{{ items|length }} 处）</h2>
+<div class="landmark-grid atlas-grid" role="region" aria-labelledby="atlas-results">
+{% for i in items %}
+  <article class="landmark-card">
+  {% set album=photos.get((i.campus,i.name),[]) %}{% set postcard=album[0] if album else none %}
+  {% if postcard or i.cover %}<a class="atlas-cover" href="{{ url_for('landmark',lid=i.id) }}" aria-label="查看{{ i.name }}照片"><img src="{{ atlas_photo_url(postcard) if postcard else url_for('proposal_image',pid=i.cover) }}" alt="{{ i.name }}" {% if loop.index>3 %}loading="lazy"{% endif %} decoding="async">{% if album|length > 1 %}<span class="atlas-photo-count">{{ icon('film') }}{{ album|length }} 张</span>{% endif %}</a>
+  {% else %}<a class="atlas-unpictured" href="{{ url_for('landmark',lid=i.id) }}">{{ icon(category_icons.get(i.category,'pin')) }}<span>查看地点</span></a>{% endif %}
+  <div class="atlas-card-copy">
+    <h3><a href="{{ url_for('landmark',lid=i.id) }}">{{ icon('pin') }}<span>{{ i.name }}</span></a></h3>
+    <p class="atlas-place-note"><span>{{ i.campus }} · </span>{{ i.location or i.description }}</p>{% if i.visited %}<p class="meta">{{ icon('check') }}已记录 {{ i.visited }} 次</p>{% endif %}
+  </div></article>
+{% else %}
+  <div class="empty atlas-empty">{{ icon('search','empty-emblem') }}<p>没有符合条件的景观。</p><a href="{{ url_for('explore') }}">看全部景观</a></div>
+{% endfor %}
+</div>
+<section class="note-sections"><a class="atlas-workshop" href="{{ url_for('workshop') }}">{{ icon('pencil') }}共创校园图鉴</a><h2 class="icon-heading">{{ icon('tag') }}跨地点场景</h2><p class="muted">这些场景可能出现在不同校区，可用于照片标注。</p><div class="chips">{% for t in scenes %}<span>{{ t.name }}</span>{% endfor %}</div></section>
+{% endblock %}

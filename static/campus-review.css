@@ -1,0 +1,142 @@
+/* Telephone-size placement follows the individual Word artboards. */
+.landing-intro h1 {margin-bottom:.27em;color:#523222}
+.landing-intro h1 em {color:#674365}
+.landing-intro > p:last-child {color:#644531}
+.landing-intro > p:last-child::before,.landing-intro > p:last-child::after {
+  content:'';display:inline-block;width:1.2em;height:1px;background:#98714e;opacity:.7;
+  margin:0 .55em .34em;vertical-align:middle;
+}
+.badge-caption small.sr-only {margin:0}
+.surface-home:not(.surface-collection) .memory-heading {margin-bottom:.82rem}
+.month-controls {
+  gap:0;border:1px solid #bd9c6f;border-radius:100px;
+  background:#f9e9c9;box-shadow:0 2px 4px #64452f37,inset 0 0 0 1px #fff1cf;
+}
+.month-controls :is(a,input) {border:0;border-radius:100px;background:transparent;box-shadow:none}
+.month-controls a {font-size:1.2rem}
+.month-form input {padding-inline:.1rem}
+.wall-controls > .button.selected,.memory-heading .cabinet-navigation > a[aria-current] {
+  background:#895d83 url(art/surfaces/plum-brush.webp) center/135% 143% no-repeat;color:#fff0d5;
+}
+.pinned-memory {
+  display:grid;width:100%;max-width:720px;grid-template-columns:1fr 1fr;align-items:center;
+  padding:.1rem .34rem;gap:.4rem;margin:.28rem auto 1.46rem;
+}
+.pinned-memory .polaroid {--turn:-4deg;z-index:1}
+.pinned-note {
+  position:relative;isolation:isolate;min-width:0;color:#65442f;transform:rotate(4.3deg);
+  padding:clamp(.62rem,2.7vw,1.42rem);border:1px solid #be976e;border-radius:6px 4px 7px 3px;
+  background:linear-gradient(135deg,#fff3d64d,transparent),#f7e6c4 url(art/surfaces/paper.webp) center/220px auto;
+  box-shadow:inset 0 0 0 2px #f8e9ca,0 5px 8px #7046294a;
+}
+.pinned-note::before,.pinned-note::after {content:'';position:absolute;pointer-events:none;background:center/contain no-repeat}
+.pinned-note::before {
+  width:34px;height:41px;right:.35rem;top:-.67rem;transform:rotate(13deg);
+  background-image:url(art/materials/painterly-clip.webp);filter:drop-shadow(1px 2px 1px #4a302e4a);
+}
+.pinned-note::after {
+  right:-.25rem;bottom:-.18rem;z-index:-1;width:72px;height:50px;transform:rotate(-13deg);opacity:.48;
+  background-image:url(art/materials/campus-postmark.svg);
+}
+.pinned-note-meta {display:flex;align-items:center;gap:.2rem;font:.77rem/1.5 "KaiTi","Kaiti SC",var(--title-face)}
+.pinned-note-meta .mini-icon {margin:0;opacity:.81}
+.pinned-excerpt {
+  font:.94rem/1.62 "KaiTi","Kaiti SC",var(--title-face);margin:.3rem 0 .34rem;
+  padding-top:.22rem;border-top:1px solid #b28a5a58;
+  display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;
+}
+.pinned-note a {font-size:.71rem;color:#755447}
+.surface-collection,.surface-badges {
+  background:
+    linear-gradient(180deg,#39261df2 0,#4c3226df 21rem,#754c2dae 43rem,#4e3326e6),
+    url(art/surfaces/wall-header.webp) center top/100% auto no-repeat,
+    #754e37 url(art/surfaces/wood.webp) center/570px auto;
+}
+.surface-collection .masthead,.surface-badges .masthead {background:linear-gradient(180deg,#38251cd4,#42291b39)}
+.surface-collection .memory-heading,.surface-badges .memory-heading {margin-bottom:.85rem}
+.cabinet-navigation {margin-top:1rem;justify-content:center;gap:.3rem}
+.cabinet-navigation .cabinet-month {font-family:"KaiTi","Kaiti SC",var(--title-face);letter-spacing:.01em}
+.wood-shelf.cabinet .empty-bay .wall-empty {color:#fff4d9;background:none;box-shadow:none;max-width:340px;margin:auto}
+.wood-shelf.cabinet .empty-bay .wall-empty a {color:#fff3d0}
+.wood-shelf.cabinet .empty-bay {grid-template-columns:1fr;min-height:8.5rem;align-items:center}
+.memory-reader-tools {
+  display:flex;align-items:center;justify-content:space-between;
+  width:min(100%,790px);margin:0 auto .48rem;gap:.4rem;
+}
+.memory-reader-back,.memory-reader-actions a,.memory-reader-actions button {
+  display:grid;place-items:center;min-width:36px;min-height:36px;color:#653f2d;text-decoration:none;
+}
+.memory-reader-back {font:400 1.75rem/1 Georgia,serif}
+.memory-reader-actions {display:flex;align-items:center;gap:.27rem}
+.memory-reader-actions .mini-icon {width:22px;height:22px;margin:0}
+.memory-story-paper .prose {
+  font:1.06rem/1.85 "KaiTi","Kaiti SC",var(--title-face);color:#4e3321;
+  padding-top:.35rem;border-top:1px solid #b78e6645;
+}
+.memory-story-paper .landmark-heading h1 {font-size:clamp(1.58rem,6vw,2.43rem);margin:.21rem 0}
+.atlas-tool-row {justify-content:flex-end;margin-top:.27rem}
+.atlas-categories {margin-bottom:.72rem}
+.atlas-grid .atlas-place-note {
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  color:#6b4c38;font:.84rem/1.42 "KaiTi","Kaiti SC",var(--title-face);
+}
+.atlas-grid .atlas-place-note > span {opacity:.91}
+.surface-explore .note-sections > .atlas-workshop {display:inline-block;margin-bottom:.65rem}
+@media(max-width:620px) {
+  .surface-landing .strip-section {margin-inline:-1rem}
+  .surface-landing .strip-section::before,.surface-landing .strip-section::after {
+    bottom:4.9rem;height:clamp(163px,46vw,215px);opacity:.52;
+  }
+  .surface-landing .strip-section::before {left:0}
+  .surface-landing .strip-section::after {right:0}
+  .surface-landing .landing-intro {padding-top:.7rem}
+  .surface-landing .landing-hero {padding-top:0}
+  .surface-landing .badge-stage {height:clamp(300px,calc(100svh - 438px),423px)}
+  .surface-landing .badge-spring {top:0;left:22%}
+  .surface-landing .badge-summer {top:21%;right:6%}
+  .surface-landing .badge-autumn {bottom:16%;left:3%}
+  .surface-landing .badge-winter {right:11%;bottom:-1%}
+  .surface-memory .container {padding-top:.62rem}
+  .memory-story-paper {
+    border-color:#c7a17547;box-shadow:0 2px 7px #76503428;padding:.57rem .72rem 1.65rem;
+  }
+  .memory-feature-print {width:95%;margin:.36rem auto 1.1rem}
+  .memory-story-paper .memory-postmark {right:-.52rem;bottom:-.82rem;width:97px}
+  .memory-story-paper .prose {padding-top:.47rem}
+  .wall-grid > .polaroid:nth-child(7n+5) {--turn:5deg;margin-top:.85rem}
+  .wall-grid > .polaroid:nth-child(7n+2) {--turn:3.8deg}
+  .wall-grid > .polaroid:nth-child(7n+6) {--turn:-4.2deg}
+  .pinned-memory {gap:.38rem}
+  .pinned-note {font-size:.82rem}
+  .pinned-note-meta {overflow:hidden;text-overflow:ellipsis}
+  .pinned-note::before {width:28px;height:35px}
+  .pinned-excerpt {font-size:.84rem}
+  .memory-wall :is(.pinned-memory,.wall-grid) .polaroid {padding-bottom:.34rem}
+  .memory-wall .print-tools {min-height:0;padding:0}
+  .memory-wall .print-tools > a {
+    position:absolute;bottom:.28rem;right:.32rem;z-index:4;display:grid;place-items:center;
+    width:23px;min-height:20px;color:#674532;
+  }
+  .memory-wall .print-tools > a > span {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .memory-wall .print-tools > a .mini-icon {width:15px;height:15px;margin:0}
+  .memory-wall .print-tools form {
+    position:absolute;right:.43rem;top:.29rem;z-index:3;
+    background:#fdf0d2df;border-radius:0 0 5px 5px;padding:.05rem .1rem;box-shadow:0 2px 2px #55362736;
+  }
+  .memory-wall .print-tools .star .mini-icon {width:21px;height:21px}
+  .memory-wall .print-title {padding-right:1.13rem}
+  .cabinet-navigation {gap:.23rem;flex-wrap:wrap}
+  .memory-heading .cabinet-navigation a {padding:.3rem .39rem;font-size:.76rem;gap:.08rem}
+  .memory-heading .cabinet-navigation a .mini-icon {width:1.21em;height:1.21em}
+  .wood-shelf.cabinet .medals-bay {padding-top:.75rem;padding-bottom:.72rem}
+  .cabinet-prints .print-face > img {aspect-ratio:1.36}
+  .atlas-head,.atlas-head--pictured {min-height:104px;margin-bottom:.24rem;padding-top:.48rem}
+  .atlas-tool-row summary {padding-right:.43rem;font-size:.76rem}
+  .atlas-card-copy {padding:.41rem .5rem .55rem}
+  .atlas-grid {gap:.97rem .77rem}
+  .atlas-grid .atlas-cover img {aspect-ratio:1.43}
+  .community-wall.community-masonry .community-print:nth-child(n) {grid-column:1;transform:translateY(1px) rotate(-4.3deg);margin:0}
+  .community-wall.community-masonry .community-print:nth-child(2n) {grid-column:2;transform:translateY(9px) rotate(3.4deg)}
+  .community-wall.community-masonry .community-print:nth-child(4n+3) {transform:translate(1px,-3px) rotate(-2.4deg)}
+  .community-wall.community-masonry .community-print:nth-child(4n) {transform:translate(-4px,-6px) rotate(4deg)}
+}

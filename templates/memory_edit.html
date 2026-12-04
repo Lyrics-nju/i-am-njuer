@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+{% from 'macros.html' import csrf,icon with context %}
+{% block main %}
+{% if not record and not initial %}
+<section class="journal-cover" data-journal-cover hidden aria-labelledby="journal-cover-heading">
+  <div class="journal-cover-page">
+    <h1 id="journal-cover-heading">今日记录</h1>
+    <p>写下今天的南大故事</p>
+    <div class="journal-cover-print" aria-hidden="true"><img src="{{ url_for('static',filename='art/materials/north-concept.webp') }}" alt=""></div>
+    <button type="button" class="journal-start" data-open-journal>{{ icon('nav-pen') }}开始记录</button>
+  </div>
+</section>
+{% endif %}
+<header class="page-heading journal-heading" data-journal-heading tabindex="-1"><h1>{{ '编辑记忆' if record else '今日记录' }}</h1></header>
+<form class="notebook" method="post" enctype="multipart/form-data" data-editor{% if not record and not initial %} data-journal-draft{% endif %}>
+  {{ csrf() }}
+  {% if not record %}<input type="hidden" name="return_to_wall" value="1">{% endif %}
+  <input type="hidden" name="cover_index" value="0">
+  <div class="journal-toolbar">
+    <a href="{{ url_for('memory',mid=record.id) if record else url_for('landing') }}" class="journal-back" aria-label="返回"><span aria-hidden="true"></span></a>
+    <p class="journal-indicator">{{ icon('journal') }}<span data-draft-indicator>{{ '编辑记忆' if record else '手账草稿' }}</span></p>
+    <button class="journal-save" type="submit" data-save-button aria-label="{{ '保存修改' if record else '保存记忆' }}"><span data-save-label>保存</span></button>
+  </div>
+  <p class="editor-feedback" data-save-error role="alert" hidden></p>
+  <section class="notebook-photo" aria-label="相片">
+    <div class="upload-previews" data-previews></div>
+    <label class="photo-picker">
+      <span class="photo-picker-mark upload-camera" aria-hidden="true"></span><strong>贴上照片</strong>
+      <span class="pick-limit">最多 6 张 · 每张 8 MB</span>
+      <span class="photo-add-symbol" aria-hidden="true">＋</span>
+      <input type="file" name="photos" aria-label="添加照片" accept="image/jpeg,image/png,image/webp" multiple>
+    </label>
+    <p class="meta" data-upload-status role="status"></p>
+  </section>
+  <section class="notebook-writing">
+    <label class="note-label journal-title">
+      <span class="sr-only">标题（可选）</span>
+      <input name="title" maxlength="100" value="{{ record.title if record else '' }}" placeholder="给今天起个名字">
+      {{ icon('nav-pen') }}
+    </label>
+    <label class="note-label journal-body">
+      <span class="sr-only">正文</span>
+      <textarea name="body" maxlength="4000" rows="5" placeholder="今天，想记住什么？">{{ record.body if record else '' }}</textarea>
+    </label>
+    <details class="journal-mood"{% if record and record.mood %} open{% endif %}>
+      <summary aria-label="心情"><img alt="" src="{{ url_for('static',filename='art/materials/journal-mood.svg') }}" width="25" height="25"></summary>
+      <label><span class="sr-only">心情</span><input name="mood" maxlength="24" value="{{ record.mood if record else '' }}" placeholder="今天的心情"></label>
+    </details>
+    <div class="journal-metadata">
+      <label class="journal-data-row journal-date">
+        <span class="sr-only">经历日期</span>{{ icon('calendar') }}
+        <span class="journal-date-text" aria-hidden="true"></span>
+        <input type="date" name="happened" data-today="{{ today.isoformat() }}" value="{{ (record.happened or '') if record else today.isoformat() }}">
+        <span class="journal-chevron" aria-hidden="true"></span>
+      </label>
+      <div class="journal-location" data-location-entry>
+        <div class="journal-data-row">
+          <label class="journal-place">{{ icon('pin') }}<span class="sr-only">地点名称</span><input name="location" maxlength="120" value="{{ record.location if record else '' }}" placeholder="{{ initial.name if initial else '当前位置' if record and record.latitude is not none else '添加地点' }}"></label>
+          <button type="button" class="text journal-location-toggle" data-location-toggle aria-expanded="{{ 'true' if initial else 'false' }}" aria-controls="journal-location-options" aria-label="地点选项"><span class="journal-chevron" aria-hidden="true"></span></button>
+        </div>
+        <input type="hidden" name="latitude" value="{{ record.latitude if record and record.latitude is not none else '' }}">
+        <input type="hidden" name="longitude" value="{{ record.longitude if record and record.longitude is not none else '' }}">
+        <div class="journal-location-options" id="journal-location-options"{% if not initial %} hidden{% endif %}>
+          <button type="button" class="text locate-me" data-locate>{{ icon('compass') }}使用当前位置</button>
+          <button type="button" class="text location-clear" data-clear-location {% if not record or record.latitude is none %}hidden{% endif %}>移除定位</button>
+          <details class="journal-landmarks"{% if initial %} open{% endif %}>
+            <summary>或关联校园地标</summary>
+            <label><span class="sr-only">校园地标</span><select name="place"><option value="">不关联地标</option>{% for p in places %}<option value="{{ p.id }}" {% if initial and initial.id==p.id %}selected{% endif %}>{{ p.campus }} · {{ p.name }}</option>{% endfor %}</select></label>
+          </details>
+          <p class="meta location-status" data-location-status role="status">{% if record and record.latitude is not none %}已附上当前位置{% endif %}</p>
+        </div>
+      </div>
+      <div class="journal-data-row journal-tags" data-journal-tags>
+        {{ icon('tag') }}<div class="journal-tag-items" data-tag-items></div>
+        <label class="journal-tag-field"><span class="sr-only">标签</span><input name="tags" maxlength="500" value="{{ tags }}" placeholder="添加标签"></label>
+        <button class="text journal-add-tag" type="button" data-add-tag aria-label="添加标签" hidden>＋</button>
+      </div>
+    </div>
+  </section>
+</form>
+{% endblock %}

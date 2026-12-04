@@ -1,0 +1,136 @@
+/* The in-flight badge and print sit above the page, independently of its scroll position. */
+.campus-transition {
+  position:fixed; inset:0; z-index:12; pointer-events:none; overflow:hidden;
+}
+.badge-transition::before,.badge-transition::after {content:''; position:absolute; inset:0}
+.badge-transition::before {
+  background:radial-gradient(ellipse 75% 62% at 50% 43%,#69431a00 14%,#452a2155 74%,#55382086);
+  backdrop-filter:blur(1.4px);
+  animation:badge-shade var(--motion-duration) ease-in-out both;
+}
+.badge-transition::after {
+  background:radial-gradient(ellipse 94% 74% at 50% 41%,#fff5d8,#efd8b8 88%);
+  animation:badge-paper-dissolve var(--motion-duration) ease-in-out both;
+}
+@keyframes badge-shade {0% {opacity:0} 35%,76% {opacity:1} 100% {opacity:.65}}
+@keyframes badge-paper-dissolve {0%,69% {opacity:0} 90% {opacity:.54} 100% {opacity:1}}
+.badge-stage .badge-in-flight {visibility:hidden}
+.campus-transition .travel-badge {
+  position:absolute; inset:0 auto auto 0; z-index:2; isolation:isolate;
+  pointer-events:none; margin:0; transition:none;
+}
+.travel-badge::before {
+  content:''; position:absolute; z-index:-1; inset:-40% -45% -27%;
+  background:radial-gradient(ellipse at 50% 46%,#fff2c1dc 0%,#ffcd7abd 29%,#f0a94e69 49%,#e6a24824 61%,transparent 75%);
+  animation:badge-aura var(--motion-duration) cubic-bezier(.3,.12,.32,1) both;
+}
+.campus-transition .travel-badge .sticker {
+  animation:badge-rim var(--motion-duration) ease-in-out both;
+}
+@keyframes badge-aura {
+  0% {opacity:0; transform:scale(.72)}
+  26% {opacity:.4; transform:scale(.88)}
+  57% {opacity:.94; transform:scale(1.04)}
+  74% {opacity:1; transform:scale(1.08)}
+  91%,100% {opacity:0; transform:scale(1.18)}
+}
+@keyframes badge-rim {
+  0% {filter:drop-shadow(0 5px 5px #69402169)}
+  57%,76% {
+    filter:drop-shadow(0 0 2px #fff0bd) drop-shadow(0 0 8px #ffca76) drop-shadow(0 7px 14px #663b1a6e);
+  }
+  100% {filter:drop-shadow(0 0 8px #ffe8b3)}
+}
+.badge-orbit {
+  position:absolute; z-index:3; left:-18%; right:-22%; bottom:9%; height:65%;
+  opacity:0; filter:drop-shadow(0 0 3px #ffd87d) drop-shadow(0 0 9px #ffb544a8);
+  animation:badge-orbit-sweep var(--motion-duration) cubic-bezier(.25,.48,.4,1) both;
+}
+.badge-orbit::before {
+  content:''; position:absolute; inset:0; border-radius:50%;
+  background:conic-gradient(from 18deg,transparent 0 15%,#ffdc8938 26%,#fff4bcf5 43%,#ffe199f0 53%,#ffca5890 66%,transparent 81%);
+  mask:radial-gradient(ellipse closest-side, transparent calc(100% - 2.7px), #000 calc(100% - 1.55px), #000 calc(100% - .75px), transparent 100%);
+}
+@keyframes badge-orbit-sweep {
+  0%,35% {opacity:0; transform:rotate(-29deg) scale(.79)}
+  62% {opacity:.94; transform:rotate(-21deg) scale(.99)}
+  77% {opacity:.86; transform:rotate(-16deg) scale(1.035)}
+  100% {opacity:0; transform:rotate(-9deg) scale(1.16)}
+}
+.badge-arrival .container {animation:badge-page-in 230ms cubic-bezier(.22,1,.36,1) both}
+@keyframes badge-page-in {from {opacity:.32; transform:translateY(4px)} to {opacity:1; transform:none}}
+.notebook-transition {animation:notebook-paper-light var(--motion-duration) ease-out both}
+@keyframes notebook-paper-light {0% {background:#fff0cd00} 73%,100% {background:#f3dfbe9c}}
+.notebook-gathering .notebook-photo,.notebook-gathering .notebook-writing {
+  animation:gather-notebook 620ms cubic-bezier(.22,1,.36,1) both;
+}
+@keyframes gather-notebook {to {opacity:.15; transform:scale(.975)}}
+.travel-print {
+  position:absolute; width:clamp(158px,42vw,245px); top:0; left:0; transform-origin:center;
+  padding:.52rem .5rem .67rem; border:1px solid #b99366; border-radius:3px;
+  background:radial-gradient(ellipse at 45% 32%,transparent 55%,#c18d494f),#fff0d0 url(art/surfaces/paper.webp) center / 228px auto;
+  box-shadow:0 2px 3px #60412951,0 6px 16px #68492f63;
+}
+.travel-visual {
+  display:block; width:100%; aspect-ratio:1.14; object-fit:cover;
+  background:#f4e6c8; border-radius:2px;
+  box-shadow:0 0 0 1px #aa8b62;
+}
+div.travel-visual {
+  display:grid; place-items:center; text-align:center; overflow:hidden;
+  padding:.9rem; font:400 .9rem/1.5 var(--title-face);
+}
+.travel-caption {
+  display:block; margin-top:.36rem; overflow:hidden; white-space:nowrap;
+  text-overflow:ellipsis; font:700 .96rem/1.45 var(--title-face);
+}
+.wall-transition {animation:wall-light var(--motion-duration) ease-out both}
+@keyframes wall-light {0% {background:#f3dfbe9c} 58% {background:#ffe0ac26} 88%,100% {background:#fff0cd00}}
+.pin-warmth {
+  position:absolute; width:clamp(112px,33vw,188px); height:clamp(78px,24vw,127px);
+  transform:translate(-50%,-50%); opacity:0;
+  background:radial-gradient(ellipse,#fff0bcaf 0%,#ffcf7870 29%,#efad4f31 53%,transparent 76%);
+  animation:pin-glow var(--motion-duration) ease-out both;
+}
+@keyframes pin-glow {
+  0%,70% {opacity:0; transform:translate(-50%,-50%) scale(.76)}
+  87% {opacity:.9; transform:translate(-50%,-50%) scale(1)}
+  100% {opacity:0; transform:translate(-50%,-50%) scale(1.11)}
+}
+.travel-pin {
+  position:absolute; top:0; left:0; width:14px; height:17px;
+  background:radial-gradient(ellipse at 32% 19%,#fff1d2,#df7663 22%,#953a32 68%,#662f2e 97%);
+  border-radius:48% 48% 53% 53%;
+  box-shadow:1px 2px 3px #662e2a7a;
+}
+.awaiting-travel-print {visibility:hidden}
+.wall-arriving :is(.memory-heading,.wall-grid,.pinned-memory) {animation:reveal-wall var(--wall-motion-duration) ease-out both}
+@keyframes reveal-wall {0% {opacity:.24} 75% {opacity:.8} 100% {opacity:1}}
+.skip-motion.motion-control {
+  position:fixed; z-index:14; top:calc(4rem + env(safe-area-inset-top)); left:auto; right:.9rem;
+  background:#fff3d9; color:#573a2c; min-height:35px; padding:.25rem .62rem;
+  border:1px solid #b7926e; border-radius:100px;
+}
+.editor-feedback {
+  margin:.3rem 0 .6rem; padding:.45rem .64rem;
+  color:#862f35; background:#fbe4d9; border-radius:.4rem;
+}
+.editor-feedback[hidden] {display:none}
+.notebook-actions button:active {transform:translateY(1px)}
+.print-face,.print-back {
+  backface-visibility:hidden;
+  transition:transform 460ms cubic-bezier(.4,0,.2,1);
+}
+.print-back {visibility:visible}
+.polaroid.flipped .print-back {transform:rotateY(0deg)}
+.surface-filtered .container {animation:none}
+@media(prefers-reduced-motion:no-preference) {
+  .surface-filtered .container:not(.wall-arriving) :is(.atlas-grid,.community-wall,.wall-grid,.shelf-grid,.feed-empty,.wall-empty) {
+    animation:filter-settle 240ms cubic-bezier(.22,1,.36,1) both;
+  }
+  @keyframes filter-settle {from {opacity:.55; transform:translateY(4px)} to {opacity:1; transform:none}}
+}
+@media(prefers-reduced-motion:reduce) {
+  .campus-transition,.campus-transition::before,.campus-transition::after,.travel-badge::before,.travel-badge .sticker,.badge-orbit,.pin-warmth,.badge-arrival .container,.wall-arriving :is(.memory-heading,.wall-grid,.pinned-memory) {animation:none}
+  .print-face,.print-back {transition:none}
+}

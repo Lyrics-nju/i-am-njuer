@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 190 116">
+  <defs>
+    <path id="topArc" d="M26 56a35 35 0 1 1 70 0"/>
+    <path id="bottomArc" d="M26 65a35 35 0 0 0 70 0"/>
+  </defs>
+  <g fill="none" stroke="#906446">
+    <circle cx="61" cy="59" r="46" stroke-width="1.7" opacity=".8"/>
+    <circle cx="61" cy="59" r="43" stroke-width="1" stroke-dasharray="1 1.3" opacity=".65"/>
+    <circle cx="61" cy="59" r="25.9" stroke-width="1.1" opacity=".64"/>
+    <path d="M41 76h40m-37-2V56h34v18M39 57l21-13 22 13M51 53v-8l10-7 10 7v8m-7 17v-8h-6v8m-9-8v6m24-6v6" stroke-width="1.08" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/>
+    <path d="M106 43c19-13 25 12 45 1s27-2 37 0m-83 7c19-13 25 12 45 1s27-2 37 0m-83 7c19-13 25 12 45 1s27-2 37 0m-83 7c19-13 25 12 45 1s27-2 37 0" stroke-width="1.05" stroke-linecap="round" opacity=".72"/>
+  </g>
+  <g fill="#906446" font-family="Georgia,serif" font-size="9.5" letter-spacing="1.25">
+    <text><textPath href="#topArc" startOffset="50%" text-anchor="middle">I AM NJUER</textPath></text>
+    <text><textPath href="#bottomArc" startOffset="50%" text-anchor="middle">MEMORIES</textPath></text>
+  </g>
+  <g fill="#906446" opacity=".8"><circle cx="23" cy="59" r="1.6"/><circle cx="99" cy="59" r="1.6"/></g>
+</svg>

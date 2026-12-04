@@ -1,0 +1,52 @@
+{% extends 'base.html' %}{% from 'macros.html' import memory_header,memory_tabs,polaroid,icon with context %}{% block main %}
+{{ memory_header('favorite' if archive else 'wall',show_tabs=archive) }}
+{% if not archive %}
+<div class="wall-controls">
+<a class="button secondary{% if filters.get('anniversary') %} selected{% endif %}" href="{{ url_for('home') if filters.get('anniversary') else url_for('home',anniversary=1) }}">{{ icon('calendar') }}那一天</a>
+<div class="month-controls">
+{% if previous %}<a href="{{ url_for('home',period=previous) }}" aria-label="上一个月">‹</a>{% endif %}
+<form method="get" action="{{ url_for('home') }}" class="month-form" data-auto-submit>
+<label class="sr-only" for="memory-period">选择年月</label>
+<input id="memory-period" aria-label="选择年月" name="period" type="month" min="1900-01" max="9999-12" value="{{ selected.strftime('%Y-%m') if selected else '' }}">
+<button class="sr-only">查看月份</button></form>
+{% if following %}<a href="{{ url_for('home',period=following) }}" aria-label="下一个月">›</a>{% endif %}
+</div>
+{{ memory_tabs('wall',include_wall=false) }}
+<details class="memory-search"><summary>{{ icon('search') }}<span>筛选记忆</span></summary>
+<form class="panel" method="get"><label>搜索记忆<input name="q" value="{{ filters.get('q','') }}" placeholder="标题、正文或地点"></label>
+<div class="form-grid"><label>年份<input type="number" name="year" min="1900" max="9999" value="{{ filters.get('year','') }}"></label>
+<label>月份<select name="month"><option value="">不限</option>{% for i in range(1,13) %}<option value="{{ i }}" {% if filters.get('month')==i|string %}selected{% endif %}>{{ i }} 月</option>{% endfor %}</select></label>
+<label>季节<select name="season"><option value="">不限</option>{% for i,label in [(0,'冬'),(1,'春'),(2,'夏'),(3,'秋')] %}<option value="{{ i }}" {% if filters.get('season')==i|string %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></label>
+<label>学期<select name="term"><option value="">不限</option><option value="spring" {% if filters.get('term')=='spring' %}selected{% endif %}>春季学期（2–8 月）</option><option value="fall" {% if filters.get('term')=='fall' %}selected{% endif %}>秋季学期（9–12 月）</option></select></label>
+<label>景观<select name="place"><option value="">不限</option>{% for p in places %}<option value="{{ p.id }}" {% if filters.get('place')==p.id|string %}selected{% endif %}>{{ p.name }}</option>{% endfor %}</select></label>
+<label>标签<select name="tag"><option value="">不限</option>{% for t in tags %}<option {% if filters.get('tag')==t.name %}selected{% endif %}>{{ t.name }}</option>{% endfor %}</select></label></div>
+<label class="check"><input type="checkbox" name="undated" value="1" {% if filters.get('undated') %}checked{% endif %}>日期待补充</label>
+<div class="actions"><button>查看结果</button><a href="{{ url_for('home',all=1) }}">看全部记忆</a></div></form></details>
+</div>
+{% endif %}
+{% if archive %}<div class="section-head cabinet-heading"><h2>{{ icon('star-on') }}我的收藏</h2></div>{% endif %}
+<section class="{{ 'wood-shelf cabinet' if archive else 'memory-wall' }}" aria-label="{{ '收藏陈列柜' if archive else '本月记忆墙' }}">
+{% if new_id %}<p class="sr-only" role="status" data-journal-saved>记忆已保存到记忆墙。</p><button type="button" class="text skip-motion" data-skip-motion hidden>跳过动画</button>{% endif %}
+{% if pinned %}
+<div class="pinned-memory">
+  {{ polaroid(pinned, false, new_id==pinned.id, true) }}
+  <aside class="pinned-note" aria-label="置顶记忆摘录">
+    <p class="pinned-note-meta">{{ icon('calendar') }}{{ pinned.happened.strftime('%Y年%m月%d日') if pinned.happened else '日期待补充' }}</p>
+    {% if pinned.location %}<p class="pinned-note-meta">{{ icon('pin') }}{{ pinned.location }}</p>{% endif %}
+    <p class="pinned-excerpt">{{ (pinned.body or pinned.title or '置顶记忆')|truncate(112) }}</p>
+    <a href="{{ url_for('memory',mid=pinned.id) }}">阅读置顶记忆</a>
+  </aside>
+</div>
+{% endif %}
+{% if records %}
+{% if archive %}<div class="cabinet-headboard" aria-hidden="true"></div><div class="shelf-grid cabinet-prints">{% for row in records|batch(2) %}<div class="cabinet-bay prints-bay">{% for r in row %}{{ polaroid(r, true) }}{% endfor %}</div>{% endfor %}</div><div class="cabinet-plinth" aria-hidden="true"></div>
+{% else %}<div class="wall-grid{% if records|length==1 %} wall-solo{% endif %}" data-wall>{% for r in records %}{{ polaroid(r, false, new_id==r.id) }}{% endfor %}</div>{% endif %}
+{% elif not pinned or archive %}
+{% if archive %}<div class="cabinet-headboard" aria-hidden="true"></div><div class="cabinet-bay empty-bay">{% endif %}
+<div class="empty wall-empty">{{ icon('bookmark' if archive else 'album','empty-emblem') }}<h2>{{ '还没有收藏' if archive else '这一页还空着' }}</h2><p>{{ '在记忆卡上点亮星标，就能在这里找到它。' if archive else '写下最近的一件小事，或翻到另一个月份。' }}</p><a class="button" href="{{ url_for('home') if archive else url_for('memory_edit') }}">{{ '去记忆墙' if archive else '写一条记忆' }}</a>{% if not archive and has_memories %}<a href="{{ url_for('home',all=1) }}">看全部</a>{% endif %}</div>
+{% if archive %}</div><div class="cabinet-plinth" aria-hidden="true"></div>{% endif %}
+{% endif %}
+{% if page>1 or more %}<div class="actions wall-pages">{% if page>1 %}<a href="{{ url_for('home',page=page-1,**filters) }}">较新的记忆</a>{% endif %}{% if more %}<a href="{{ url_for('home',page=page+1,**filters) }}">继续看更早的记忆</a>{% endif %}</div>{% endif %}
+</section>
+{% if not archive %}<div class="memory-related"><a href="{{ url_for('albums') }}">{{ icon('album') }}主题相册</a><a href="{{ url_for('footprints') }}">{{ icon('compass') }}校园足迹</a></div>{% endif %}
+{% endblock %}

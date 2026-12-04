@@ -1,0 +1,152 @@
+/* Shared matte stocks, rough-cut edges, and ink impressions. */
+:root {
+  --cotton-sheet:url(art/paper/cotton-sheet.webp);
+  --photo-stock:url(art/paper/photo-stock.webp);
+  --washed-stock:url(art/paper/washed-stock.webp);
+  --paper-rim:url(art/paper/deckle-rim.webp);
+  --note-rim:url(art/paper/deckle-note.webp);
+  --plum-pigment:url(art/paper/plum-brush-matte.webp);
+  --small-tag:url(art/paper/fiber-tag.webp);
+  --paper-cast:1px 2px 3px #5c3c2550,2px 6px 8px #5d3b2326;
+}
+.surface-memory_edit .notebook,.journal-cover-page,.memory-story-paper,.print-back,.pinned-note {background-color:#efe2c5}
+.journal-cover-page {
+  background-image:
+    linear-gradient(90deg,#674c62 0 6px,#a2786b93 8px,#ae86532e 17px,transparent 31px),
+    url(art/materials/journal-page.webp),var(--cotton-sheet);
+  background-position:left top,center bottom,center;
+  background-size:auto,100% auto,250px auto;
+  background-repeat:no-repeat,no-repeat,repeat;
+}
+.notebook {background-image:linear-gradient(90deg,#9971432b,transparent 6%,transparent 94%,#9f7a4939),var(--cotton-sheet)}
+.memory-story-paper,.print-back {
+  background-image:url(art/materials/journal-page.webp),var(--cotton-sheet);
+  background-position:center bottom,center;
+  background-size:100% auto,210px auto;
+  background-repeat:no-repeat,repeat;
+}
+.pinned-note {
+  background:var(--cotton-sheet) center/200px auto,#f2e4c9;
+  border:3px solid transparent;border-image:var(--note-rim) 47 / 5px / 1px stretch;
+  background-clip:padding-box;
+}
+.surface-home:not(.surface-collection) {
+  background-image:radial-gradient(ellipse at 43% 33%,#e5d3b33f,#75513e40),url(art/surfaces/wall-header.webp),url(art/surfaces/bricks.webp);
+}
+.surface-collection :is(.cabinet-headboard,.cabinet-plinth),.surface-collection .cabinet-bay::before,
+.surface-badges :is(.cabinet-headboard,.cabinet-plinth),.surface-badges .cabinet-bay::before {
+  filter:saturate(.76) brightness(.90);
+}
+/* Nine-sliced stock leaves the image and its controls editable in the center. */
+.surface-landing [data-landing-strip].photo-strip .strip-photo,
+.notebook .upload-previews .upload-preview,
+.notebook .upload-previews .upload-preview:has([aria-pressed=true]),
+.memory-wall .polaroid,.shelf-grid.cabinet-prints .polaroid,
+.community-wall .community-print,
+.memory-feature-print,.journal-cover-print {
+  border:3px solid transparent;
+  border-image-source:var(--paper-rim);
+  border-image-slice:44 41 75 41;
+  border-image-width:6px 6px 7px;
+  border-image-outset:1.25px;
+  border-image-repeat:stretch;
+  background:var(--photo-stock) center / 172px auto #efe1c2;
+  background-clip:padding-box;
+  border-radius:2px;
+  box-shadow:var(--paper-cast);
+}
+.surface-landing [data-landing-strip].photo-strip .strip-photo img,
+.notebook .upload-previews .upload-preview img,
+.memory-wall .polaroid .print-face > img,
+.shelf-grid.cabinet-prints .polaroid .print-face > img,
+.community-image img,.memory-feature-print img,.atlas-grid .atlas-cover img {
+  border-radius:1px;box-shadow:0 0 0 1px #92795860;
+  filter:saturate(.91) contrast(.97);
+}
+.surface-landing [data-landing-strip].photo-strip .strip-photo img {filter:saturate(.85) contrast(.965)}
+.journal-cover-print img {filter:saturate(.79) contrast(.95) blur(.35px)}
+.memory-wall .polaroid:is(.is-pinned,[data-new-memory]) {
+  box-shadow:0 0 7px #ffda8d46,var(--paper-cast);
+}
+.memory-wall .polaroid .paper-label {
+  background:#87534b;box-shadow:0 1px 2px #5b3f2c3b;
+}
+.memory-wall .polaroid .print-tools form {
+  background:var(--photo-stock) center/126px auto #eea96c;box-shadow:0 2px 2px #5b3c2838;
+}
+.surface-explore .atlas-grid .landmark-card {
+  background:var(--photo-stock) center/190px auto,#efe0c1;
+  border-color:#b39a7673;
+  box-shadow:var(--paper-cast);
+}
+.surface-explore .atlas-grid .atlas-cover,.surface-explore .atlas-grid .atlas-cover img {border-radius:4px}
+.atlas-query,.atlas-categories,.campus-options,.feed-controls .subnav,
+.wall-controls > .button:not(.selected),.month-controls,.wall-section-links a,
+.memory-heading .cabinet-navigation a:not([aria-current]) {
+  background:var(--cotton-sheet) center/155px auto,#eddec1;
+  border-color:#ad926975;
+  box-shadow:0 2px 4px #5b3c2829;
+  color:#684e39;
+}
+.atlas-categories a[aria-current],.campus-options a[aria-current] {
+  background:#d8bfcd91;color:#5c4255;
+}
+.dock {
+  background:var(--cotton-sheet) center/180px auto,#efdfbe;
+  border-color:#ba9b6d;
+  box-shadow:inset 0 0 0 1px #f2e0ba80,0 2px 0 #b49466,0 4px 9px #644b3339;
+}
+.dock a[aria-current]::before,
+.notebook .journal-save::before,.journal-start::before {
+  background:var(--plum-pigment) center/100% 100% no-repeat;
+  border-radius:0;filter:drop-shadow(0 1px .7px #56344c40);
+}
+.dock a[aria-current]::before {inset:-.02rem -.08rem}
+.atlas-campus-menu summary,.wall-controls > .button.selected,
+.memory-heading .cabinet-navigation > a[aria-current],
+.feed-controls .subnav a[aria-current] {
+  background:#795474 var(--plum-pigment) center/124% 124% no-repeat;
+  color:#fff0d5;box-shadow:0 2px 4px #68414b30;
+}
+.badge-caption strong,.cabinet-heading h2 {
+  isolation:isolate;position:relative;color:#563c2b;text-shadow:none;
+}
+.badge-caption strong::after,.cabinet-heading h2::after {
+  content:'';inset:17% 13% 20%;position:absolute;z-index:-1;pointer-events:none;
+  background:var(--washed-stock) center/116px auto;opacity:.58;
+  mask-image:radial-gradient(ellipse,#000 27%,transparent 81%);
+  mix-blend-mode:multiply;
+}
+.badge-stage .sticker {filter:saturate(.86) contrast(.96) drop-shadow(0 3px 4px #6a4b3054) drop-shadow(0 8px 8px #6c4a3025)}
+.badge-shelf .cabinet-bay summary {position:relative;isolation:isolate}
+.badge-shelf .cabinet-bay summary::after {
+  position:absolute;z-index:0;content:'';inset:auto 0 -1px;height:41px;
+  background:var(--small-tag) center/100% 100% no-repeat;pointer-events:none;
+}
+.badge-shelf .cabinet-bay summary strong,.badge-shelf .cabinet-bay summary small {
+  background:transparent;border:0;box-shadow:none;text-shadow:none;
+}
+.badge-shelf .cabinet-bay .scenic-medallion,
+.badge-shelf .cabinet-bay .badge-icon .sticker {filter:saturate(.84) drop-shadow(0 2px 3px #4a2a1866)}
+.dock a:not([aria-current]) .dock-icon,
+.badge-caption .mini-icon,.cabinet-heading .mini-icon,
+.feed-controls .subnav a:not([aria-current]) .mini-icon {
+  filter:saturate(.70) contrast(.89) sepia(.13) drop-shadow(0 1px .44px #8c623b47);
+}
+.wall-controls .mini-icon,.memory-story-paper .mini-icon,.pinned-note .mini-icon,
+.atlas-categories .mini-icon,.atlas-card-copy .mini-icon,
+.notebook-writing .journal-data-row .mini-icon {
+  filter:saturate(.61) contrast(.91) sepia(.14);opacity:.88;
+}
+@media(max-width:620px) {
+  .surface-memory_edit .notebook {
+    background:url(art/materials/journal-page.webp) center bottom/100% auto no-repeat,
+      var(--cotton-sheet) center/220px auto,#f3e5ca;
+  }
+  .notebook .journal-toolbar {background:var(--cotton-sheet) center/220px auto,#f3e5ca}
+  .badge-shelf .cabinet-bay summary::after {height:36px}
+  .surface-landing [data-landing-strip].photo-strip .strip-photo,
+  .memory-wall .polaroid,.shelf-grid.cabinet-prints .polaroid,.community-wall .community-print {
+    border-width:2px;border-image-width:5px;border-image-outset:1px;
+  }
+}

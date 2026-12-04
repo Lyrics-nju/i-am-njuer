@@ -1,0 +1,7 @@
+{% extends 'base.html' %}{% from 'macros.html' import csrf with context %}{% block main %}
+<div class="auth-wrap"><div class="auth-cover"><span class="sticker spring" aria-hidden="true"></span><h1>打开你的纪念册</h1><p>登录 I am NJUer，继续写下你的南大时光。</p><a href="{{ url_for('explore') }}">先逛逛校园</a></div>
+<section class="panel auth-panel"><h2>登录</h2><form method="post">{{ csrf() }}{% if next_url %}<input type="hidden" name="next" value="{{ next_url }}">{% endif %}
+<label>用户名<input name="username" required maxlength="40" autocomplete="username"></label><label>密码<input name="password" type="password" required minlength="8" maxlength="128" autocomplete="current-password"></label><button name="action" value="login">登录</button></form>
+<details><summary>创建账号</summary><form method="post">{{ csrf() }}{% if next_url %}<input type="hidden" name="next" value="{{ next_url }}">{% endif %}
+<label>用户名<input name="username" required maxlength="40" autocomplete="username"></label><label>昵称<input name="display_name" maxlength="60" autocomplete="nickname"></label><label>密码<input name="password" type="password" required minlength="8" maxlength="128" autocomplete="new-password"></label><button class="secondary" name="action" value="register">注册</button></form></details></section></div>
+{% endblock %}

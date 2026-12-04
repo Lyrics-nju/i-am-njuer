@@ -1,0 +1,164 @@
+/* Quiet reading type, with brush lettering kept for titles and vernacular captions. */
+:root {
+  --ui-face:"PingFang SC","DengXian","Microsoft YaHei UI","Noto Sans CJK SC",sans-serif;
+  --caption-face:"Kaiti SC","KaiTi","Songti SC",serif;
+  font-family:var(--ui-face);
+}
+body {font-weight:400}
+button,.button,form label,.subnav a {font-weight:550}
+.meta,.muted,small,.notice-caption {letter-spacing:.012em}
+.badge-caption strong,.print-title,.atlas-card-copy h3,.community-copy p {
+  font-family:var(--caption-face);font-weight:700;
+}
+.masthead .wordmark {gap:.42rem}
+.brand-app-mark {
+  display:block;flex:none;width:32px;height:32px;object-fit:contain;
+  filter:drop-shadow(0 2px 1px #603b4033);
+}
+.masthead-account {
+  display:flex;align-items:center;justify-content:flex-end;gap:.23rem;
+  order:0;width:auto;flex-wrap:nowrap;margin:0;
+}
+.masthead-account a.masthead-action {
+  position:relative;display:grid;place-items:center;flex:none;width:40px;height:40px;
+  border:0;border-radius:50%;padding:0;color:#684636;
+}
+.masthead-account a:is(:hover,[aria-current]) {background:#dcb99742}
+.masthead-action .entry-mark {width:25px;height:25px;object-fit:contain}
+.masthead-unread {
+  position:absolute;top:5px;right:8px;width:7px;height:7px;border-radius:50%;
+  background:#ac574e;box-shadow:0 0 0 1px #ffecd5;
+}
+:is(.surface-collection,.surface-badges) .masthead-action .entry-mark {
+  filter:brightness(0) invert(90%) sepia(33%) saturate(475%);
+}
+.account-avatar {
+  display:block;flex:none;width:32px;height:32px;object-fit:cover;border-radius:50%;
+  background:#f4e4c7;box-shadow:0 0 0 1px #bb997d,0 2px 3px #6043322f;
+}
+.masthead-action .account-avatar {width:29px;height:29px}
+.community-author .account-avatar {width:27px;height:27px;box-shadow:0 0 0 1px #c1a582}
+.surface-profile,.surface-notifications {
+  background:
+    radial-gradient(ellipse 68% 46% at 60% 18%,#fff3d984,transparent),
+    url(art/paper/cotton-sheet.webp) center/358px auto,#f2e3c8;
+}
+.surface-profile .masthead,.surface-notifications .masthead {
+  background:#fff5de80;border-color:#af886346;
+}
+.account-page {max-width:790px;margin-inline:auto}
+.account-page-heading {
+  display:grid;grid-template-columns:40px 1fr 40px;align-items:center;gap:.3rem;
+  margin-bottom:.95rem;
+}
+.account-page-heading h1 {
+  margin:0;text-align:center;font:400 clamp(2.1rem,6vw,3.15rem)/1.24 var(--brush-face);
+  letter-spacing:.075em;color:#513723;
+}
+.account-back {
+  align-self:center;display:grid;place-items:center;width:39px;height:39px;
+  color:#6b4b33;text-decoration:none;font:400 1.85rem/1 Georgia,serif;border-radius:50%;
+}
+.account-back:hover {background:#dcb99742}
+.paper-account {
+  position:relative;border:2px solid transparent;border-image:var(--paper-rim) 44 41 75 41 / 5px / 1px stretch;
+  background:var(--photo-stock) center/250px auto,#f4e2bf;background-clip:padding-box;
+  border-radius:3px;padding:1.12rem;box-shadow:var(--paper-cast);color:#5a4031;
+}
+.profile-card {
+  min-height:146px;display:flex;align-items:center;gap:1rem;isolation:isolate;margin-bottom:1rem;
+  padding:clamp(1rem,4vw,1.7rem);
+}
+.profile-card::after {
+  content:'';position:absolute;inset:auto .24rem -.5rem auto;width:124px;height:76px;z-index:-1;
+  background:url(art/materials/campus-postmark.svg) center/contain no-repeat;opacity:.54;
+  transform:rotate(-13deg);pointer-events:none;
+}
+.profile-portrait {
+  width:clamp(61px,16vw,85px);height:clamp(61px,16vw,85px);
+  box-shadow:0 0 0 2px #f6e8c9,0 0 0 3px #af8b61,0 4px 7px #66453645;
+}
+.profile-card h2 {font-family:var(--caption-face);margin:0 0 .14rem;font-size:1.61rem}
+.profile-handle,.profile-bio,.avatar-note,.avatar-feedback {font-size:.85rem;color:#694f3d}
+.profile-handle,.profile-bio {overflow-wrap:anywhere}
+.profile-bio {max-width:54ch;margin:.25rem 0 0}
+.profile-columns {display:grid;grid-template-columns:1fr 1fr;gap:1rem;align-items:start}
+.profile-columns h2 {
+  display:flex;align-items:center;font-family:var(--caption-face);gap:.3rem;
+  font-size:1.28rem;margin-bottom:.8rem;
+}
+.profile-columns h2 .mini-icon {width:1.25rem;height:1.25rem;margin:0}
+.profile-editor input,.profile-editor textarea {
+  background:#fff3d954;border:1px solid #b4916449;border-radius:.38rem;font-weight:400;
+}
+.profile-editor textarea {resize:vertical}
+.paper-button {
+  border:0;border-radius:.56rem .48rem .55rem .5rem;color:#fff4db;padding:.45rem .87rem;
+  min-height:40px;background:#795574 var(--plum-pigment) center/116% 125% no-repeat;
+  box-shadow:0 2px 3px #65475238;font-weight:650;
+}
+.avatar-editor fieldset {border:0;padding:0;margin:0}
+.avatar-choices {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.25rem}
+.avatar-option {
+  position:relative;display:grid;justify-items:center;min-width:0;
+  padding:.37rem .1rem .26rem;border:1px solid transparent;border-radius:.42rem;
+  margin-bottom:.2rem;cursor:pointer;color:#654b39;text-align:center;
+}
+.avatar-option .account-avatar {width:clamp(40px,12vw,52px);height:clamp(40px,12vw,52px);margin-bottom:.2rem}
+.avatar-option input,.custom-avatar-choice input {width:auto;margin:0 0 .22rem;accent-color:#765674}
+.avatar-option input {position:absolute;top:6px;left:6px;opacity:0}
+.avatar-option:has(input:checked),.custom-avatar-choice:has(input:checked) {background:#d8bdcf68;border-color:#ae83a083}
+.avatar-option:focus-within {outline:2px solid #765674;outline-offset:1px}
+.avatar-option > span {font-size:.79rem}
+.avatar-custom {display:flex;align-items:center;gap:.43rem;flex-wrap:wrap;margin-top:.4rem}
+.custom-avatar-choice {
+  border:1px solid transparent;border-radius:.35rem;display:flex;align-items:center;gap:.35rem;
+  padding:.22rem .35rem;margin:0;cursor:pointer;font-size:.84rem;
+}
+.custom-avatar-choice input {margin:0}
+.avatar-upload {
+  position:relative;display:inline-grid;place-items:center;min-height:37px;margin:0;
+  color:#684763;background:#f1decb80;border:1px solid #bc9b805f;
+  border-radius:.4rem;padding:.22rem .54rem;cursor:pointer;white-space:nowrap;font-size:.82rem;
+}
+.avatar-upload input {opacity:0;position:absolute;inset:0;cursor:pointer;margin:0}
+.avatar-upload:focus-within {outline:2px solid #765674;outline-offset:2px}
+.avatar-note {font-size:.8rem;margin:.4rem 0 .55rem}
+.avatar-feedback:empty {display:none}
+.avatar-feedback:not(:empty) {margin-bottom:.45rem}
+.account-footer {display:flex;justify-content:flex-end;align-items:center;gap:.75rem;margin-top:.8rem;font-size:.88rem}
+.notice-tools {display:flex;align-items:center;justify-content:space-between;gap:.4rem;margin-bottom:.85rem}
+.notice-tools > form button {font-size:.84rem;color:#6d4a67}
+.notice-tools .subnav {margin:0;width:auto;gap:.28rem;order:0}
+.notice-tools .subnav a {border:1px solid transparent;padding:.24rem .7rem}
+.notice-tools .subnav a[aria-current] {
+  background:#765475 var(--plum-pigment) center/124% 142% no-repeat;color:#fff1de;border-radius:100px;
+}
+.notice-letter-stack {display:grid;gap:.62rem}
+.notice-letter {display:grid;grid-template-columns:42px minmax(0,1fr) auto;align-items:center;gap:.65rem}
+.notice-stamp {
+  width:40px;height:43px;display:grid;place-items:center;background:var(--small-tag) center/100% 100% no-repeat;
+}
+.notice-stamp .mini-icon {width:27px;height:27px;margin:0}
+.notice-letter h2 {font:700 1.2rem/1.32 var(--caption-face);margin:.06rem 0 .25rem}
+.notice-caption {font-size:.76rem;color:#7c5944}
+.notice-description,.notice-date {font-size:.82rem;color:#654c3b}
+.notice-date {margin:.28rem 0 0;color:#765842;font-size:.72rem}
+.notice-letter form button {white-space:nowrap;text-decoration:none;font-size:.78rem;color:#674760}
+.notice-unread-indicator {position:absolute;top:.58rem;right:.58rem;width:6px;height:6px;border-radius:50%;background:#a6564e}
+.empty-letter {text-align:center;padding:1.55rem .75rem 1.65rem}
+.empty-letter img {display:block;margin:.1rem auto .5rem;filter:drop-shadow(0 4px 2px #835f3e33)}
+.empty-letter h2 {font:700 1.36rem/1.25 var(--caption-face);margin:0 0 .42rem}
+.empty-letter p {font-size:.9rem;color:#684d3b}
+.notice-pages {margin-top:.75rem;justify-content:center}
+@media(max-width:620px) {
+  .masthead-account {gap:.05rem}
+  .masthead-account a.masthead-action {width:36px;height:37px}
+  .brand-app-mark {width:29px;height:29px}
+  .profile-columns {grid-template-columns:1fr}
+  .profile-card {min-height:124px}
+  .notice-letter {grid-template-columns:35px minmax(0,1fr);gap:.52rem}
+  .notice-letter form {grid-column:2}
+  .notice-stamp {width:34px;height:37px}
+  .notice-stamp .mini-icon {width:22px;height:22px}
+}

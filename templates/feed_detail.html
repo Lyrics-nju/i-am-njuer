@@ -1,0 +1,8 @@
+{% extends 'base.html' %}{% from 'macros.html' import icon,avatar with context %}{% block main %}
+<p class="crumb"><a href="{{ url_for('feed',category=post.category) }}">返回 @NJUers</a></p>
+<article class="story">
+<div class="community-author">{{ avatar(post.account_id,post.avatar_choice,post.has_avatar) }}{{ post.display_name }}</div>
+<p class="meta detail-stamps"><span>{{ icon('tag') }}{{ categories[post.category] }}</span><span>{{ icon('calendar') }}{{ post.published_at.date() }} 发布</span>{% if post.happened %}<span>{{ icon('journal') }}{{ post.happened }} 记录</span>{% endif %}</p>
+<h1>{{ post.title or '校园片刻' }}</h1>
+{% if photos %}<div class="story-gallery">{% for p in photos %}<a href="{{ url_for('community_photo',mid=post.memory_id,pid=p.id) }}" target="_blank" rel="noopener"><img src="{{ url_for('community_photo',mid=post.memory_id,pid=p.id) }}" alt="分享照片 {{ loop.index }}" {% if not loop.first %}loading="lazy"{% endif %}></a>{% endfor %}</div>{% endif %}
+{% if post.body %}<p class="prose">{{ post.body }}</p>{% endif %}</article>{% endblock %}

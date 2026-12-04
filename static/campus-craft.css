@@ -1,0 +1,286 @@
+/* The writing page uses textured book art, with interactive fields printed on the paper. */
+.notebook {
+  max-width:980px; margin-inline:auto;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  padding:clamp(.54rem,2.1vw,1.3rem) clamp(.59rem,2vw,1.25rem) clamp(.94rem,3vw,1.65rem);
+  border-radius:1.04rem .93rem .84rem .94rem;
+  background:#54374b url(art/materials/book.webp) center / 100% 108% no-repeat;
+  box-shadow:0 2px 0 #9d765e,0 6px 0 -1px #6f495a,0 12px 23px #623e4547;
+}
+.notebook-photo,.notebook-writing {
+  position:relative; border:0;
+  padding:clamp(1.2rem,3vw,2.35rem);
+}
+.notebook-photo {
+  display:flex; flex-direction:column; align-items:stretch; min-height:100%;
+  background:linear-gradient(270deg,#86593634,transparent 7%);
+}
+.notebook-photo::before {
+  content:''; position:absolute; z-index:0; left:1.2rem; bottom:.75rem; width:clamp(85px,15vw,150px); height:100px;
+  background:url(art/materials/cherry-spray.webp) left bottom/contain no-repeat;
+  opacity:.52; pointer-events:none;
+}
+.notebook-writing {
+  background:linear-gradient(90deg,#7952342b,transparent 7%),
+    url(art/materials/journal-page.webp) center bottom/100% auto no-repeat;
+}
+.notebook-photo::after {
+  content:''; position:absolute; right:.5rem; bottom:1.9rem; width:clamp(107px,16vw,168px); height:100px;
+  background:url(art/materials/campus-postmark.svg) center/contain no-repeat;
+  opacity:.40; transform:rotate(-12deg); pointer-events:none;
+}
+.notebook-photo > * {position:relative; z-index:1}
+.photo-picker {
+  border:0; border-radius:.4rem; box-shadow:none; background:transparent;
+  padding:.8rem .18rem .5rem; min-height:0; margin:.25rem auto .8rem; width:min(100%,320px);
+  color:#563822; font-family:var(--title-face);
+}
+.photo-picker:focus-within {outline:2px solid var(--purple); outline-offset:4px}
+.photo-picker:active {transform:translateY(1px)}
+.photo-picker .upload-camera {
+  width:clamp(158px,29vw,270px); height:clamp(112px,21vw,192px);
+  margin:auto; filter:drop-shadow(2px 6px 5px #7b512b52); transform:rotate(-2deg);
+}
+.photo-picker strong {
+  display:block; font:700 1.12rem/1.2 var(--title-face); transform:rotate(-2deg);
+  padding:.52rem 1.25rem .63rem; background:url(art/materials/parchment.webp) center/100% 100% no-repeat;
+}
+.photo-picker .pick-limit {color:#765740;font:.8rem/1.5 "Microsoft YaHei UI","PingFang SC",sans-serif}
+.has-uploaded-photos .photo-picker {
+  order:2; display:flex; align-items:center; justify-content:center; flex-wrap:wrap;
+  gap:.2rem .4rem; align-self:center; margin:.43rem 0 0; padding:.2rem .3rem;
+}
+.has-uploaded-photos .photo-picker .upload-camera {display:none}
+.has-uploaded-photos .photo-picker strong {
+  display:inline; padding:.21rem .50rem; border:1px solid #ad8a61;
+  border-radius:4px; font-size:.82rem; transform:none; background:#fbefd5;
+}
+.notebook-photo [data-upload-status] {order:3;text-align:center; margin-top:.18rem}
+.upload-previews {
+  grid-template-columns:repeat(3,minmax(0,1fr)); align-items:start; gap:.63rem .43rem;
+  padding:.95rem .35rem .35rem;
+}
+.upload-previews:empty {display:none}
+.upload-preview {
+  position:relative; overflow:visible; border:1px solid #c3a883; border-radius:3px;
+  background:linear-gradient(#fff6de,#f4deb6);
+  padding:.38rem .37rem .16rem; box-shadow:0 4px 6px #68442b4d;
+  transform:rotate(4deg);
+}
+.upload-preview:not(:has([aria-pressed=true])) {transform:translateX(-.44rem) rotate(4deg)}
+.upload-preview:nth-child(2n):not(:has([aria-pressed=true])) {transform:translateX(-.44rem) rotate(-3deg)}
+.upload-preview:has([aria-pressed=true]) {
+  grid-column:1/span 2; grid-row:1/span 2; z-index:2;
+  transform:rotate(-4deg); padding:.52rem .51rem .22rem;
+  box-shadow:0 3px 0 #be9b78,0 8px 10px #62432b45;
+}
+.upload-preview:has([aria-pressed=true])::before {
+  content:''; position:absolute; width:57px; height:14px; top:-.36rem; left:40%;
+  transform:rotate(4deg); background:linear-gradient(#efd89fad,#d7ad66ad);
+  clip-path:polygon(0 3%,100% 0,96% 34%,100% 67%,97% 100%,0 98%,3% 61%,0 30%);
+}
+.upload-preview:has([aria-pressed=true])::after {
+  content:''; position:absolute; z-index:1; top:-.9rem; right:.05rem; width:35px; height:38px;
+  background:url(art/materials/journal-clip.svg) center/contain no-repeat;
+  transform:rotate(14deg); filter:drop-shadow(1px 2px 1px #4a302a67); pointer-events:none;
+}
+.upload-previews:has(.upload-preview:only-child) {grid-template-columns:minmax(0,85%); justify-content:center}
+.upload-previews .upload-preview:only-child {grid-column:1; grid-row:1}
+.upload-preview img {aspect-ratio:1.33; object-fit:cover; border-radius:1px; background:#ede0bf}
+.upload-preview:has([aria-pressed=true]) img {aspect-ratio:1.28}
+.upload-preview button {
+  text-decoration:none; font:700 .7rem/1.35 var(--title-face); color:#5f4030;
+  min-height:27px; padding:.25rem 0; border-radius:0;
+}
+.upload-preview button[aria-pressed=true] {background:transparent;color:#664a65}
+.notebook-writing form,.notebook-writing textarea {text-wrap:pretty}
+.notebook-writing .note-label {gap:.16rem}
+.notebook-writing .field-label {
+  color:#66452e; font:700 1rem/1.5 "Kaiti SC","KaiTi",var(--title-face);
+  transform:rotate(-1.6deg); transform-origin:left center;
+}
+.notebook-writing input:not([type=hidden]),.notebook-writing select,.notebook-writing textarea {
+  color:#4f3424; border:1px solid transparent; border-bottom-color:#a882506a; border-radius:0;
+  background-color:transparent; box-shadow:none; font-weight:400;
+}
+.notebook-writing input[name=title] {
+  font:700 clamp(1.15rem,3vw,1.36rem)/1.6 "Kaiti SC","KaiTi",var(--title-face);
+  padding:.32rem .12rem;
+  background:url(art/materials/journal-rule.svg) left bottom / 100% 100% no-repeat;
+  border-bottom:0;
+}
+.notebook-writing textarea {
+  min-height:11.4rem; line-height:2rem; font:400 1.06rem/2rem "Kaiti SC","KaiTi",var(--title-face);
+  padding:0 .17rem; border-bottom:0; background-attachment:local;
+  background-image:url(art/materials/journal-rule.svg); background-repeat:repeat-y;
+  background-size:100% 2rem; background-position:0 0;
+}
+.notebook-writing :is(input,textarea)::placeholder {color:#785b45;opacity:1}
+.notebook-writing :is(input,textarea,select):focus {
+  border-radius:.18rem; outline:2px solid #845986; outline-offset:1px;
+  background-color:#fff9e25e;
+}
+.notebook-meta {gap:.12rem .82rem}
+.notebook-meta label {
+  display:grid; grid-template-columns:minmax(0,1fr); gap:0; margin-bottom:.55rem;
+}
+.notebook-meta select,.notebook-meta input {padding:.32rem .08rem;min-height:39px;font-size:.86rem}
+.notebook-actions {
+  margin:.75rem 0 .12rem; padding:.35rem 0 .56rem;
+}
+.notebook-actions button {
+  position:relative; isolation:isolate; border:0; border-radius:0; box-shadow:none;
+  background:transparent; color:#fff4db; min-width:7.6rem; padding:.67rem .8rem;
+  font:700 1rem/1.2 var(--title-face);
+}
+.notebook-actions button::before {
+  content:''; position:absolute; inset:0 -.13rem; z-index:-1;
+  background:url(art/surfaces/plum-brush.webp) center/100% 100% no-repeat;
+}
+.notebook-actions a {color:#60442e}
+.notebook .notebook-actions button .mini-icon {background:none;filter:brightness(0) invert(97%)}
+.journal-cover-page {
+  background:
+    linear-gradient(90deg,#603f58 0 10px,#b28a72ba 10px 13px,#a9815260 13px,#fff0d404 32px),
+    url(art/materials/journal-page.webp) center bottom/100% auto no-repeat,
+    #f3deb8 url(art/surfaces/paper.webp) center/250px auto;
+}
+.journal-cover::after {
+  content:''; position:absolute; width:clamp(100px,29vw,170px); height:clamp(54px,17vw,108px);
+  left:max(1rem,calc(50% - 245px)); bottom:5.2rem; z-index:1;
+  background:url(art/materials/desk-still-life.webp) center/contain no-repeat;
+  pointer-events:none; filter:drop-shadow(0 3px 4px #63432642);
+}
+.surface-memory_edit .container:has(.journal-cover:not([hidden])) {position:relative}
+.memory-story-paper {
+  background:
+    url(art/materials/journal-page.webp) center bottom/100% auto no-repeat,
+    #f6e4c3 url(art/surfaces/paper.webp) center/275px auto;
+}
+.memory-feature-print::after {
+  width:67px; height:38px; left:.1rem; top:-.44rem; border:0; box-shadow:none;
+  background:url(art/materials/brass-pin.svg) center/100% 100% no-repeat;
+  transform:rotate(-33deg); filter:drop-shadow(1px 2px 1px #6c4a3251);
+}
+.memory-feature-print::before {z-index:1}
+.memory-story-paper .memory-postmark {
+  position:absolute; right:-1rem; bottom:-1.5rem;
+  width:clamp(96px,20vw,148px); height:83px; background:url(art/materials/campus-postmark.svg) center/contain no-repeat;
+  opacity:.72; transform:rotate(-10deg); pointer-events:none;
+}
+.print-back {
+  background:
+    url(art/materials/journal-page.webp) center bottom/120% auto no-repeat,
+    #f3dfb7 url(art/surfaces/paper.webp) center/200px auto;
+  box-shadow:inset 0 0 0 1px #b08b63, inset 0 0 0 3px #f9e7c9;
+}
+.print-back::before {
+  content:''; position:absolute; top:0; right:.22rem; width:23px; height:26px;
+  background:url(art/materials/journal-clip.svg) center/contain no-repeat;
+  transform:rotate(13deg); pointer-events:none;
+}
+.print-back::after {
+  content:''; position:absolute; bottom:.14rem; right:-.25rem; width:58px; height:36px;
+  background:url(art/materials/campus-postmark.svg) center/contain no-repeat;
+  opacity:.48; transform:rotate(-9deg); pointer-events:none;
+}
+.memory-wall .print-excerpt {
+  font:.91rem/1.47 "Kaiti SC","KaiTi",var(--title-face);
+  background:url(art/materials/journal-rule.svg) left bottom/100% 1.1rem repeat-y;
+}
+.surface-badges .cabinet,.surface-collection .cabinet {padding-bottom:clamp(3.1rem,9vw,5.2rem)}
+.surface-badges .cabinet::before,.surface-collection .cabinet::before,
+.surface-badges .cabinet::after,.surface-collection .cabinet::after {
+  position:absolute; display:block; content:''; inset:auto; z-index:1; bottom:.15rem;
+  width:clamp(86px,25%,151px); height:clamp(47px,11vw,78px); border-radius:0;
+  background:transparent center/contain no-repeat; box-shadow:none; pointer-events:none;
+}
+.surface-badges .cabinet::before,.surface-collection .cabinet::before {
+  left:.7rem; background-image:url(art/materials/desk-still-life.webp);
+}
+.surface-badges .cabinet::after,.surface-collection .cabinet::after {
+  right:.7rem; background-image:url(art/materials/rangefinder.webp);
+}
+.badge-shelf .cabinet-bay summary strong,.badge-shelf .cabinet-bay summary small {
+  background:linear-gradient(#ffeac4,#f1d9a6); text-shadow:0 1px #fff0ca;
+}
+.surface-explore .atlas-categories {
+  background:#f5e2bd url(art/surfaces/paper.webp) center/260px auto;
+  box-shadow:0 2px 4px #6d482e32,inset 0 0 0 1px #fff2d4;
+}
+.surface-explore .atlas-grid .landmark-card {
+  border-radius:10px; padding:.27rem; box-shadow:0 2px 0 #b9946b,0 5px 8px #71441f27;
+}
+.atlas-card-copy h3 {font:700 1.11rem/1.28 "Kaiti SC","KaiTi",var(--title-face)}
+.atlas-card-copy {padding:.57rem .55rem .66rem}
+.surface-explore .note-sections {position:relative}
+.surface-explore .note-sections::after {
+  content:''; position:absolute; right:0; bottom:0; width:clamp(80px,19vw,137px); height:clamp(58px,14vw,94px);
+  background:url(art/materials/ginkgo.webp) center/contain no-repeat;
+  pointer-events:none; opacity:.65;
+}
+.notice {width:max-content; max-width:100%; padding:.38rem .72rem; border:1px solid #bca275; border-radius:.5rem; box-shadow:0 2px 3px #7751331c; background:#f5e6c9}
+.notice.error {background:#fbe6dc; border-color:#b46f61}
+.feed-heading {position:relative}
+.feed-quick-share {
+  position:absolute; display:grid; place-items:center; right:.1rem; top:.52rem;
+  width:38px; height:38px; border-radius:50%; background:#fff3dd; border:1px solid #c6a985; box-shadow:0 2px 3px #77513324;
+}
+.feed-quick-share .mini-icon {width:24px;height:24px;margin:0}
+.community-print {overflow:visible}
+.community-print:nth-child(3n+1) .community-copy,
+.community-print:nth-child(3n+3) .community-copy {position:relative}
+.community-print:nth-child(3n+1) .community-copy::after,
+.community-print:nth-child(3n+3) .community-copy::after {
+  content:'';position:absolute;right:.05rem;bottom:.1rem;width:clamp(23px,6vw,40px);height:clamp(22px,5vw,35px);
+  background:url(art/materials/ginkgo.webp) center/contain no-repeat;opacity:.65;pointer-events:none;
+}
+.community-print:nth-child(3n+3) .community-copy::after {
+  background-image:url(art/materials/cherry-spray.webp);opacity:.68;
+}
+.community-author {padding-right:1.62rem}
+.feed-empty {position:relative}
+.feed-empty::after {
+  content:'';position:absolute;right:12%;top:3%;width:59px;height:48px;
+  background:url(art/materials/cherry-spray.webp) center/contain no-repeat;
+  transform:rotate(-8deg);opacity:.8;pointer-events:none;
+}
+.strip-photo:nth-child(3n+2)::before {
+  content:''; position:absolute; width:38px; height:10px; left:40%; top:-.19rem; z-index:1;
+  background:#ead09bb7; transform:rotate(-3deg); box-shadow:0 1px 1px #6e48283a;
+  clip-path:polygon(0 0,100% 3%,97% 54%,99% 100%,0 98%,3% 50%);
+}
+@media(max-width:620px) {
+  .surface-memory_edit [data-journal-heading]:not([hidden]) {margin-bottom:.75rem}
+  .surface-memory_edit [data-journal-heading] h1 {font-size:1.64rem; margin:0}
+  .surface-memory_edit [data-journal-heading] p {display:none}
+  .notebook {
+    grid-template-columns:minmax(0,1fr); gap:0; padding:.42rem .44rem .7rem;
+    background:linear-gradient(90deg,#6b485a,#8d6379 23%,#694456 89%,#4c334b);
+    border-radius:.95rem .72rem .78rem .85rem;
+  }
+  .notebook-photo,.notebook-writing {
+    padding:.75rem clamp(.9rem,4.7vw,1.35rem); border:0;
+    background:linear-gradient(90deg,#ac7e5138,#efdcb678 8%,transparent 15%),
+      #f7e7c7 url(art/surfaces/paper.webp) center/260px auto;
+  }
+  .notebook-photo {min-height:0; border-radius:.7rem .53rem 0 0}
+  .notebook-photo::before {display:none}
+  .notebook-photo::after {right:0;bottom:-.35rem;transform:rotate(-13deg);height:57px;opacity:.31}
+  .notebook-writing {
+    border-radius:0 0 .53rem .65rem;
+    background:linear-gradient(90deg,#ac7e5138,#e2b88c24 8%,transparent 15%),
+      url(art/materials/journal-page.webp) center bottom/100% auto no-repeat,
+      #f7e7c7 url(art/surfaces/paper.webp) center/260px auto;
+  }
+  .photo-picker {margin:.3rem auto .3rem; padding:.4rem .14rem .1rem}
+  .photo-picker .upload-camera {width:157px;height:98px}
+  .photo-picker .pick-limit {font-size:.75rem}
+  .upload-previews {padding:.47rem .38rem .26rem; gap:.46rem .37rem}
+  .upload-preview {padding:.3rem .29rem .1rem}
+  .upload-preview:has([aria-pressed=true]) {padding:.42rem .44rem .1rem}
+  .notebook-writing textarea {min-height:9.6rem}
+  .journal-cover::after {bottom:6.5rem;left:.34rem}
+  .memory-story-paper .memory-postmark {right:-.58rem;bottom:-1.1rem;height:59px}
+  .feed-empty::after {right:6%;top:8%;width:50px}
+}

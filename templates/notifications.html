@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% from 'macros.html' import csrf, icon with context %}
+{% block main %}
+<div class="account-page">
+  <header class="account-page-heading">
+    <a class="account-back" href="{{ url_for('landing') }}" aria-label="返回首页">‹</a>
+    <h1>通知</h1>
+  </header>
+  <div class="notice-tools">
+    <nav class="subnav" aria-label="通知筛选">
+      <a href="{{ url_for('notifications') }}"{% if not only_unread %} aria-current="page"{% endif %}>全部</a>
+      <a href="{{ url_for('notifications',filter='unread') }}"{% if only_unread %} aria-current="page"{% endif %}>未读</a>
+    </nav>
+    {% if g.has_unread %}<form method="post" action="{{ url_for('notification_read') }}">{{ csrf() }}<button type="submit" class="text" name="action" value="all">全部标为已读</button></form>{% endif %}
+  </div>
+  <section class="notice-letter-stack" aria-label="通知列表">
+    {% for entry in entries %}
+    <article class="paper-account notice-letter{% if not entry.read_id %} notice-letter-new{% endif %}">
+      <span class="notice-stamp">{{ icon('ribbon' if entry.kind==1 else 'pencil') }}</span>
+      <div>
+        <p class="notice-caption">{% if entry.kind==1 %}获得成就{% elif entry.decision=='approved' %}共创审核通过{% else %}共创审核反馈{% endif %}</p>
+        <h2>{{ entry.title }}</h2>
+        {% if entry.description %}<p class="notice-description">{{ entry.description }}</p>{% endif %}
+        <p class="notice-date"><time datetime="{{ entry.happened.isoformat() }}+08:00">{{ entry.happened.strftime('%Y年%m月%d日 %H:%M') }}</time></p>
+      </div>
+      {% if not entry.read_id %}<span class="notice-unread-indicator"><span class="sr-only">未读</span></span>{% endif %}
+      <form method="post" action="{{ url_for('notification_read') }}">
+        {{ csrf() }}<input type="hidden" name="kind" value="{{ entry.kind }}"><input type="hidden" name="event_id" value="{{ entry.event_id }}">
+        <button type="submit" name="action" value="open" class="text">{{ '查看成就' if entry.kind==1 else '查看投稿' }}</button>
+      </form>
+    </article>
+    {% else %}
+    <div class="paper-account empty-letter">
+      <img src="{{ url_for('static',filename='art/materials/photo-stack.webp') }}" alt="" loading="lazy" width="110">
+      <h2>{{ '没有未读通知' if only_unread else '暂时没有通知' }}</h2>
+      {% if not only_unread %}<p>成就解锁和校园共创的审核结果会出现在这里。</p>{% endif %}
+    </div>
+    {% endfor %}
+  </section>
+  {% if page>1 or more %}
+  <nav class="notice-pages" aria-label="通知页码">
+    {% if page>1 %}<a href="{{ url_for('notifications',page=page-1,filter='unread' if only_unread else none) }}">上一页</a>{% endif %}
+    {% if more %}<a href="{{ url_for('notifications',page=page+1,filter='unread' if only_unread else none) }}">下一页</a>{% endif %}
+  </nav>
+  {% endif %}
+</div>
+{% endblock %}

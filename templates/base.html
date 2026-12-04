@@ -1,0 +1,36 @@
+{% from 'macros.html' import icon,avatar with context %}
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f6ebdd"><title>{% block title %}I am NJUer{% endblock %}</title><link rel="icon" type="image/png" sizes="32x32" href="{{ url_for('static',filename='art/identity/tab-icon.png') }}"><link rel="apple-touch-icon" href="{{ url_for('static',filename='art/identity/app-icon.png') }}"><link rel="stylesheet" href="{{ url_for('static',filename='style.css') }}"><link rel="stylesheet" href="{{ url_for('static',filename='campus.css') }}"><link rel="stylesheet" href="{{ url_for('static',filename='campus-walls.css') }}"><link rel="stylesheet" href="{{ url_for('static',filename='campus-details.css') }}"><link rel="stylesheet" href="{{ url_for('static',filename='campus-materials.css') }}"><link rel="stylesheet" href="{{ url_for('static',filename='campus-craft.css') }}"><link rel="stylesheet" href="{{ url_for('static',filename='campus-fidelity.css') }}"><link rel="stylesheet" href="{{ url_for('static',filename='journal-blueprint.css') }}"><link rel="stylesheet" href="{{ url_for('static',filename='campus-review.css') }}"><link rel="stylesheet" href="{{ url_for('static',filename='campus-paper.css') }}"><link rel="stylesheet" href="{{ url_for('static',filename='campus-account.css') }}"><link rel="stylesheet" href="{{ url_for('static',filename='campus-motion.css') }}"><script src="{{ url_for('static',filename='app.js') }}" defer></script><script src="{{ url_for('static',filename='campus-motion.js') }}" defer></script></head>
+{% set endpoint=request.endpoint %}
+{% set current='memory_edit' if endpoint=='memory_edit' and not request.view_args.get('mid') else 'home' if endpoint in ['home','memory','memory_edit','albums','album','footprints','badges'] else 'explore' if endpoint in ['explore','landmark','workshop'] else 'feed' if endpoint in ['feed','community_detail','shared'] else '' %}
+{% if endpoint=='auth' and next_url %}
+{% set next_path=next_url.split('?')[0] %}
+{% if next_path==url_for('memory_edit') %}{% set current='memory_edit' %}
+{% elif next_path in [url_for('home'),url_for('badges'),url_for('albums'),url_for('footprints')] or next_path.startswith('/memory/') or next_path.startswith('/albums/') %}{% set current='home' %}
+{% endif %}
+{% endif %}
+<body{% if g.user and endpoint in ['memory_edit','home'] %} data-journal-account="{{ g.user.id }}"{% endif %} class="surface-{{ endpoint or 'error' }}{% if endpoint=='home' and request.args.get('favorite') %} surface-collection{% endif %}{% if endpoint in ['explore','home','feed'] and request.args %} surface-filtered{% endif %}">
+<a class="skip" href="#main">跳到正文</a>
+<header class="masthead"><div class="mast-inner">
+<a class="wordmark" href="{{ url_for('landing') }}" aria-label="I am NJUer 首页"><img class="brand-app-mark" src="{{ url_for('static',filename='art/identity/app-mark.webp') }}" width="32" height="32" alt=""><span>I am <strong>NJUer</strong></span></a>
+<nav class="masthead-account" aria-label="账户入口">
+<a class="masthead-action" href="{{ url_for('notifications') }}" title="通知" aria-label="通知{% if g.has_unread %}，有未读消息{% endif %}" {% if endpoint=='notifications' %}aria-current="page"{% endif %}>
+<img class="entry-mark" alt="" width="27" height="27" src="{{ url_for('static',filename='art/identity/bell.svg') }}">
+{% if g.has_unread %}<span class="masthead-unread" aria-hidden="true"></span>{% endif %}
+</a>
+<a class="masthead-action" href="{{ url_for('profile') }}" title="{{ '个人信息' if g.user else '登录 / 注册' }}" aria-label="个人信息" {% if endpoint=='profile' %}aria-current="page"{% endif %}>
+{% if g.user %}{{ avatar(g.user.id,g.user.avatar_choice,g.user.has_avatar) }}{% else %}<img class="entry-mark" alt="" width="27" height="27" src="{{ url_for('static',filename='art/identity/person.svg') }}">{% endif %}
+</a>
+</nav>
+</div></header>
+<main id="main" class="container">
+{% set notices=get_flashed_messages(with_categories=true) %}
+{% if notices %}{% set type,message=notices[-1] %}<p class="notice {{ type }}" role="{{ 'alert' if type=='error' else 'status' }}">{{ message }}</p>{% endif %}
+{% block main %}{% endblock %}</main>
+{% if endpoint!='landing' %}<nav class="dock" aria-label="主导航">
+{% for target,label,season,building,asset in nav_badges %}
+<a href="{{ url_for(target) }}"{% if current==target %} aria-current="page"{% endif %} class="dock-item">
+{{ icon({'spring':'nav-pen','summer':'nav-memory','autumn':'nav-atlas','winter':'nav-people'}[asset],'dock-icon') }}<span>{{ label }}</span></a>
+{% endfor %}
+</nav>{% endif %}
+</body></html>

@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% from 'macros.html' import avatar, csrf, icon with context %}
+{% block main %}
+<div class="account-page">
+  <header class="account-page-heading">
+    <a class="account-back" href="{{ url_for('landing') }}" aria-label="返回首页">‹</a>
+    <h1>个人信息</h1>
+  </header>
+  <section class="profile-card paper-account" aria-label="我的名片">
+    {{ avatar(g.user.id,g.user.avatar_choice,g.user.has_avatar,'profile-portrait') }}
+    <div><h2>{{ g.user.display_name }}</h2><p class="profile-handle">@{{ details.username }}</p>
+    {% if details.bio %}<p class="profile-bio">{{ details.bio }}</p>{% endif %}</div>
+  </section>
+  <div class="profile-columns">
+    <form class="paper-account profile-editor" method="post">
+      {{ csrf() }}<input type="hidden" name="action" value="profile">
+      <h2>{{ icon('journal') }}编辑资料</h2>
+      <label>昵称<input name="display_name" maxlength="60" value="{{ g.user.display_name }}" required autocomplete="nickname"></label>
+      <label>个人简介<textarea name="bio" maxlength="180" rows="3" placeholder="写一句想介绍自己的话">{{ details.bio }}</textarea></label>
+      <button class="paper-button">保存资料</button>
+    </form>
+    <form class="paper-account avatar-editor" method="post" enctype="multipart/form-data" data-avatar-editor>
+      {{ csrf() }}<input type="hidden" name="action" value="avatar">
+      <h2>{{ icon('camera') }}更换头像</h2>
+      <fieldset>
+        <legend class="sr-only">头像来源</legend>
+        <div class="avatar-choices">
+          {% for choice,label in avatars.items() %}
+          <label class="avatar-option">
+            <input type="radio" name="avatar" value="{{ choice }}"{% if not g.user.has_avatar and choice==g.user.avatar_choice %} checked{% endif %}>
+            {{ avatar(g.user.id,choice,false) }}<span>{{ label }}</span>
+          </label>
+          {% endfor %}
+        </div>
+        <div class="avatar-custom">
+          <label class="custom-avatar-choice">
+            <input type="radio" name="avatar" value="custom" {% if g.user.has_avatar %}checked{% endif %}>
+            {{ avatar(g.user.id,g.user.avatar_choice,g.user.has_avatar,'custom-preview') }}
+            <span>自定义头像</span>
+          </label>
+          <label class="avatar-upload">
+            选择图片<input id="avatar-photo" name="avatar_photo" aria-label="选择头像图片" type="file" accept="image/jpeg,image/png,image/webp">
+          </label>
+        </div>
+      </fieldset>
+      <p class="avatar-note">支持 JPG、PNG、WebP，最大 8 MB。头像也会显示在你公开发布的内容旁。</p>
+      <p class="avatar-feedback" role="status" data-avatar-status></p>
+      <button class="paper-button">保存头像</button>
+    </form>
+  </div>
+  <footer class="account-footer">
+    {% if g.user.role=='admin' %}<a href="{{ url_for('admin') }}">审核后台</a>{% endif %}
+    <form method="post" action="{{ url_for('logout') }}">{{ csrf() }}<button type="submit" class="text">退出登录</button></form>
+  </footer>
+</div>
+{% endblock %}
