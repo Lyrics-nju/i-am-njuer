@@ -7,7 +7,7 @@ import secrets
 
 from werkzeug.security import generate_password_hash
 
-from db import connect, insert, one, transaction
+from db import connect, database_name, insert, one, transaction
 
 ROOT = Path(__file__).parent
 CAMPUS_SOURCE = 'https://slle.nju.edu.cn/bxtj/xyhj/index.html'
@@ -45,15 +45,19 @@ LANDMARKS = [
 TAGS = ['夕阳晚霞','雪景','夜色','银杏','春花','雨景','建筑','林荫','晨光','云景','倒影','秋叶','雾景','湖畔','校园活动','阅读']
 
 
-def initialize():
-    master = connect('master',autocommit=True)
+def initialize(existing_database=False):
+    schema = (ROOT/'sql/01_schema.sql').read_text(encoding='utf-8-sig')
+    if existing_database:
+        schema = schema.split('USE NJUMemories;',1)[1]
+    else:
+        schema = schema.replace('NJUMemories',database_name())
+    conn = connect(None if existing_database else 'master',autocommit=True)
     try:
-        batches = re.split(r'^GO\s*$',(ROOT/'sql/01_schema.sql').read_text(encoding='utf-8-sig'),flags=re.M)
-        for batch in batches:
+        for batch in re.split(r'^GO\s*$',schema,flags=re.M):
             if batch.strip():
-                master.execute(batch)
+                conn.execute(batch)
     finally:
-        master.close()
+        conn.close()
     with transaction() as conn:
         campus_ids = {}
         for name in ('鼓楼','仙林','浦口','苏州'):
@@ -92,8 +96,9 @@ if __name__=='__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--admin')
     parser.add_argument('--local-admin',action='store_true')
+    parser.add_argument('--existing-database',action='store_true')
     args = parser.parse_args()
-    initialize()
+    initialize(args.existing_database)
     if args.admin:
         create_admin(args.admin.strip().lower(),getpass('管理员密码: '))
     elif args.local_admin:

@@ -14,3 +14,4 @@ __pycache__/
 /图鉴候选-待标注.jpg
 /docs/*
 !/docs/成就审核清单.md
+!/docs/screenshots/

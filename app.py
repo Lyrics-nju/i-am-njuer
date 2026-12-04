@@ -19,15 +19,18 @@ from rules import evaluations, reconcile
 
 mimetypes.add_type('image/webp', '.webp')
 app = Flask(__name__)
-secret_file = Path(__file__).parent / '.runtime' / 'secret'
-secret_file.parent.mkdir(exist_ok=True)
-try:
-    with secret_file.open('x', encoding='ascii') as target:
-        target.write(secrets.token_hex(32))
-except FileExistsError:
-    pass
-app.config.update(SECRET_KEY=os.getenv('NJU_SECRET') or secret_file.read_text(),
-                  MAX_CONTENT_LENGTH=50*1024*1024, SESSION_COOKIE_SAMESITE='Lax')
+secret = os.getenv('NJU_SECRET')
+if not secret:
+    secret_file = Path(__file__).parent / '.runtime' / 'secret'
+    secret_file.parent.mkdir(exist_ok=True)
+    try:
+        with secret_file.open('x', encoding='ascii') as target:
+            target.write(secrets.token_hex(32))
+    except FileExistsError:
+        pass
+    secret = secret_file.read_text(encoding='ascii')
+app.config.update(SECRET_KEY=secret, MAX_CONTENT_LENGTH=50*1024*1024,
+                  SESSION_COOKIE_SAMESITE='Lax', SESSION_COOKIE_SECURE=os.getenv('NJU_SECURE_COOKIES') == '1')
 
 RULES = {'landmark':'指定景观','scene':'指定场景','places':'不同景观','campuses':'不同校区',
          'memories':'记忆数量','combination':'地点及场景'}
@@ -109,6 +112,8 @@ def headers(response):
     response.headers.update({'Cache-Control':'no-store','X-Content-Type-Options':'nosniff',
         'Referrer-Policy':'no-referrer','Content-Security-Policy':
         "default-src 'self'; img-src 'self' blob:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"})
+    if app.config['SESSION_COOKIE_SECURE']:
+        response.headers['Strict-Transport-Security'] = 'max-age=86400'
     return response
 
 

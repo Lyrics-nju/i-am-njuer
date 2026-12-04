@@ -1,4 +1,5 @@
 import os
+import re
 from contextlib import contextmanager
 from datetime import date
 import secrets
@@ -9,9 +10,16 @@ import pyodbc
 pyodbc.pooling = False
 
 
-def connect(database='NJUMemories', autocommit=False):
+def database_name():
+    name = os.environ.get('NJU_DATABASE', 'NJUMemories')
+    if not re.fullmatch(r'[A-Za-z_][A-Za-z0-9_]{0,127}', name):
+        raise ValueError('NJU_DATABASE must be a valid SQL database identifier')
+    return name
+
+
+def connect(database=None, autocommit=False):
     prefix = os.environ.get('NJU_SQL', 'DRIVER={ODBC Driver 18 for SQL Server};SERVER=.;Trusted_Connection=yes;TrustServerCertificate=yes')
-    return pyodbc.connect(prefix.rstrip(';') + ';DATABASE=' + database, autocommit=autocommit, timeout=5)
+    return pyodbc.connect(prefix.rstrip(';') + ';DATABASE=' + (database or database_name()), autocommit=autocommit, timeout=5)
 
 
 @contextmanager
