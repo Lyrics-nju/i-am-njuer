@@ -27,6 +27,7 @@
 {% if archive %}<div class="section-head cabinet-heading"><h2>{{ icon('star-on') }}我的收藏</h2></div>{% endif %}
 <section class="{{ 'wood-shelf cabinet' if archive else 'memory-wall' }}" aria-label="{{ '收藏陈列柜' if archive else '本月记忆墙' }}">
 {% if new_id %}<p class="sr-only" role="status" data-journal-saved>记忆已保存到记忆墙。</p><button type="button" class="text skip-motion" data-skip-motion hidden>跳过动画</button>{% endif %}
+{% if new_id and new_has_photos %}<p class="wall-checkin"><a class="button secondary" href="{{ url_for('memory',mid=new_id,_anchor='photo-checkin') }}">{{ icon('pin') }}识别地标并打卡</a></p>{% endif %}
 {% if pinned %}
 <div class="pinned-memory">
   {{ polaroid(pinned, false, new_id==pinned.id, true) }}

@@ -1,0 +1,7 @@
+TensorFlow.js 4.22.0 and the TensorFlow.js MobileNet V2 ImageNet model are distributed under the Apache License, Version 2.0. See LICENSE.txt.
+
+TensorFlow.js source: https://github.com/tensorflow/tfjs
+The browser library is the distribution file tf.es2017.min.js from @tensorflow/tfjs@4.22.0.
+
+Original model: https://storage.googleapis.com/tfjs-models/savedmodel/mobilenet_v2_1.0_224/model.json
+For NJUer, the classifier head was removed and the feature weights were quantized to 8 bits. The final average-pooling node yields a 1280-element visual embedding. The reference file contains embeddings, campus labels and distractors. Images used to generate the embeddings were selected from the product catalogue and supplementary Nanjing University campus photographs.

@@ -253,10 +253,11 @@ def home():
         catalogue = places(conn)
         tags = rows(conn,'SELECT DISTINCT t.name FROM Tag t JOIN MemoryTag mt ON t.id=mt.tag_id JOIN v_my_memory m ON m.id=mt.memory_id ORDER BY t.name')
     new_id = session.pop('new_memory',None)
+    new_has_photos = session.pop('new_memory_with_photos',False)
     visible = [entry for entry in records[:24] if not pinned or entry.id != pinned.id]
     return render_template('home.html',records=visible,page=page,more=len(records)>24,filters=filters,
                            has_memories=has_memories,places=catalogue,tags=tags,pinned=pinned,
-                           selected=selected,archive=archive,new_id=new_id,
+                           selected=selected,archive=archive,new_id=new_id,new_has_photos=new_has_photos,
                            previous=adjacent_month(selected,-1) if selected else None,
                            following=adjacent_month(selected,1) if selected else None)
 
@@ -318,6 +319,7 @@ def memory_edit(mid=None):
         reconcile(conn,owner)
     if creating and request.form.get('return_to_wall'):
         session['new_memory'] = mid
+        session['new_memory_with_photos'] = bool(uploads)
         destination = url_for('home',period=happened.strftime('%Y-%m') if happened else None,
                               undated='1' if not happened else None)
         if request.accept_mimetypes.best=='application/json':
@@ -416,17 +418,24 @@ def photo_action(mid,pid,action):
             conn.execute('UPDATE Photo SET is_cover=0 WHERE memory_id=? AND is_cover=1',mid)
             conn.execute('UPDATE Photo SET is_cover=1 WHERE id=?',pid)
         elif action=='annotate':
-            lid = ident('landmark')
-            if lid and not one(conn,'SELECT id FROM Landmark WHERE id=?',lid):
+            checkin = ident('checkin_landmark')
+            lid = checkin or ident('landmark')
+            landmark = one(conn,'SELECT name FROM Landmark WHERE id=?',lid) if lid else None
+            if lid and not landmark:
                 abort(400)
-            conn.execute('UPDATE Photo SET landmark_id=?,taken=?,confirmed=? WHERE id=?',lid,day('taken'),request.form.get('confirmed')=='yes',pid)
+            confirmed = bool(checkin) or request.form.get('confirmed')=='yes'
+            conn.execute('UPDATE Photo SET landmark_id=?,taken=?,confirmed=? WHERE id=?',lid,day('taken'),confirmed,pid)
             conn.execute('DELETE FROM PhotoTag WHERE photo_id=?',pid)
             for tag in set(request.form.getlist('scene',type=int)):
                 conn.execute('INSERT PhotoTag SELECT ?,id FROM Tag WHERE id=? AND is_scene=1',pid,tag)
-            flash('照片标注已保存。')
         else:
             abort(404)
-        reconcile(conn,owner)
+        unlocked = reconcile(conn,owner)
+    if action=='annotate':
+        message = f'已在{landmark.name}打卡。' if confirmed and landmark else '照片标注已保存。'
+        if unlocked:
+            message += ' 解锁成就「' + '」「'.join(unlocked) + '」。'
+        flash(message)
     return redirect(url_for('memory',mid=mid))
 
 

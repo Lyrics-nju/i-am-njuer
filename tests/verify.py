@@ -118,7 +118,10 @@ def test():
         get(admin,f'/photo/{last_photo}',404)
         if index == 0:
             assert '已解锁' not in get(member,'/badges').split('初识南大',1)[1].split('</details>',1)[0]
-        post(member,f'{record_url}/photo/{last_photo}/annotate',{'landmark':lid,'scene':scene,'taken':f'2025-{month:02}-08','confirmed':'yes'})
+        mark = {'checkin_landmark':lid} if index == 0 else {'landmark':lid,'confirmed':'yes'}
+        post(member,f'{record_url}/photo/{last_photo}/annotate',{'scene':scene,'taken':f'2025-{month:02}-08',**mark})
+        if index == 0:
+            assert '已在北大楼打卡。' in get(member,record_url)
         collection = get(member,'/badges')
         assert ('南雍四季' in collection)==(index==3), index
         if index == 0:

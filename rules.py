@@ -65,6 +65,7 @@ def evaluations(conn, owner, rules):
 
 
 def reconcile(conn, owner):
+    unlocked = []
     existing = {entry.achievement_id: entry for entry in conn.execute('SELECT * FROM Unlock WHERE owner_id=?', owner)}
     rules = conn.execute("""
         SELECT r.* FROM RuleVersion r LEFT JOIN Unlock u
@@ -80,6 +81,7 @@ def reconcile(conn, owner):
             unlock_id = conn.execute("""
                 INSERT Unlock(owner_id,achievement_id,rule_id) OUTPUT inserted.id VALUES(?,?,?)
             """, owner, rule.achievement_id, rule.id).fetchone()[0]
+            unlocked.append(rule.name)
         else:
             unlock_id = unlock.id
             if unlock.eligible != eligible:
@@ -90,3 +92,4 @@ def reconcile(conn, owner):
             conn.execute('DELETE FROM Evidence WHERE unlock_id=? AND memory_id=?', unlock_id, ident)
         for ident in current - previous:
             conn.execute('INSERT Evidence VALUES(?,?)', unlock_id, ident)
+    return unlocked

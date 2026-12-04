@@ -162,3 +162,15 @@ button,.button,form label,.subnav a {font-weight:550}
   .notice-stamp {width:34px;height:37px}
   .notice-stamp .mini-icon {width:22px;height:22px}
 }
+
+.wall-checkin {margin:0 0 .8rem; text-align:center}
+#photo-checkin {scroll-margin-top:.65rem}
+.landmark-scan {
+  display:flex; flex-wrap:wrap; align-items:center; gap:.4rem .6rem;
+  margin:.55rem 0; padding:.55rem .65rem; color:#604230;
+  background:#e7c99936; border:1px dashed #a8855b80; border-radius:.45rem;
+}
+.landmark-scan [data-scan-status] {flex:1 1 10rem; margin:0; font-size:.86rem}
+.landmark-scan .secondary {min-height:2.35rem; padding:.3rem .6rem}
+.landmark-scan [data-scan-confirm] {color:#fcf1d8; background:#795574 var(--plum-pigment) center/120% 133% no-repeat}
+.landmark-scan[hidden],.landmark-scan [hidden] {display:none}
