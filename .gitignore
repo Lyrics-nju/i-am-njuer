@@ -14,5 +14,6 @@ __pycache__/
 /图鉴候选-待标注.jpg
 /docs/*
 !/docs/成就审核清单.md
+!/docs/运行与部署.md
 !/docs/screenshots/
 .wrangler/
