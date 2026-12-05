@@ -7,9 +7,9 @@
 <p align="center">给南大学生和校友的校园纪念册</p>
 
 <p align="center">
-  <a href="https://i-am-njuer.zackcloud.workers.dev/"><strong>打开在线版</strong></a>
-  · <a href="https://i-am-njuer.zackcloud.workers.dev/explore">校园图鉴</a>
-  · <a href="https://i-am-njuer.zackcloud.workers.dev/njuers">@NJUers</a>
+  <a href="https://njuer.zackcloud.site/"><strong>打开在线版</strong></a>
+  · <a href="https://njuer.zackcloud.site/explore">校园图鉴</a>
+  · <a href="https://njuer.zackcloud.site/njuers">@NJUers</a>
 </p>
 
 把照片、文字和校园地点写在同一页。日后可以沿着月份、相册和校园足迹翻回那一天，也可以把愿意公开的故事贴到 @NJUers。
