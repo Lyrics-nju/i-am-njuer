@@ -191,6 +191,16 @@ def places(conn):
     return rows(conn,'SELECT * FROM v_public_landmark ORDER BY campus,name')
 
 
+def apply_photo_hint(candidate,hint,place_ids):
+    if hint == []:
+        candidate['vision_checked'] = True
+    elif isinstance(hint,list) and len(hint)==2 and all(isinstance(part,str) for part in hint):
+        lid = place_ids.get(tuple(hint))
+        if lid:
+            candidate['vision_checked'] = True
+            candidate['places'] = list(dict.fromkeys([lid,*candidate.get('places',[])]))[:3]
+
+
 def scenes(conn):
     return rows(conn,'SELECT id,name FROM Tag WHERE is_scene=1 ORDER BY name')
 
@@ -240,6 +250,8 @@ def home():
         args.append(filters['tag'][:40])
     page = max(1,min(request.args.get('page',1,type=int),100000))
     filters.pop('page',None)
+    new_id = session.pop('new_memory',None)
+    pending_photos = []
     with transaction(owner) as conn:
         records = rows(conn,"""SELECT m.*,p.cover FROM Memory m
             OUTER APPLY(SELECT TOP 1 id cover FROM Photo WHERE memory_id=m.id ORDER BY is_cover DESC,id) p WHERE """ + ' AND '.join(terms) +
@@ -252,12 +264,14 @@ def home():
                 WHERE mp.owner_id=?""",owner)
         catalogue = places(conn)
         tags = rows(conn,'SELECT DISTINCT t.name FROM Tag t JOIN MemoryTag mt ON t.id=mt.tag_id JOIN v_my_memory m ON m.id=mt.memory_id ORDER BY t.name')
-    new_id = session.pop('new_memory',None)
-    new_has_photos = session.pop('new_memory_with_photos',False)
+        if new_id:
+            pending_photos = [p.id for p in rows(conn,"""SELECT p.id,p.candidate FROM Photo p
+                JOIN v_my_memory m ON m.id=p.memory_id WHERE m.id=? AND p.landmark_id IS NULL AND p.confirmed=0""",new_id)
+                if not json.loads(p.candidate or '{}').get('vision_checked')]
     visible = [entry for entry in records[:24] if not pinned or entry.id != pinned.id]
     return render_template('home.html',records=visible,page=page,more=len(records)>24,filters=filters,
                            has_memories=has_memories,places=catalogue,tags=tags,pinned=pinned,
-                           selected=selected,archive=archive,new_id=new_id,new_has_photos=new_has_photos,
+                           selected=selected,archive=archive,new_id=new_id,pending_photos=pending_photos,
                            previous=adjacent_month(selected,-1) if selected else None,
                            following=adjacent_month(selected,1) if selected else None)
 
@@ -276,6 +290,14 @@ def memory_edit(mid=None):
             return render_template('memory_edit.html',record=record,initial=initial,places=places(conn),today=local_today(),
                                    tags=', '.join(row.name for row in tagged(conn,mid)) if mid else '')
         uploads = [f for f in request.files.getlist('photos') if f.filename]
+        hint_text = request.form.get('landmark_hints','')
+        try:
+            hints = json.loads(hint_text) if len(hint_text)<=1500 and hint_text else None
+        except ValueError:
+            hints = None
+        if not isinstance(hints,list) or len(hints)!=len(uploads):
+            hints = [None]*len(uploads)
+        hint_places = {(p.campus,p.name):p.id for p in places(conn)} if any(hints) else {}
         existing = {r.digest for r in rows(conn,'SELECT digest FROM Photo WHERE memory_id=?',mid)} if mid else set()
         if len(uploads)+len(existing)>6:
             raise ValueError('每条记忆最多保存 6 张照片。')
@@ -307,19 +329,19 @@ def memory_edit(mid=None):
             data,digest,taken = import_photo(upload)
             if digest not in existing:
                 try:
-                    candidate = suggest(conn,data)
+                    candidate = json.loads(suggest(conn,data))
                 except (OSError, ValueError):
                     app.logger.warning('Photo suggestions could not be generated',exc_info=True)
-                    candidate = None
+                    candidate = {}
+                apply_photo_hint(candidate,hints[index],hint_places)
                 if index == cover_index:
                     conn.execute('UPDATE Photo SET is_cover=0 WHERE memory_id=? AND is_cover=1',mid)
                 conn.execute("INSERT Photo(memory_id,data,mime,digest,taken,candidate,is_cover) VALUES(?,?,'image/jpeg',?,?,?,?)",
-                             mid,data,digest,taken,candidate,index == cover_index)
+                             mid,data,digest,taken,json.dumps(candidate,ensure_ascii=False),index == cover_index)
                 existing.add(digest)
         reconcile(conn,owner)
     if creating and request.form.get('return_to_wall'):
         session['new_memory'] = mid
-        session['new_memory_with_photos'] = bool(uploads)
         destination = url_for('home',period=happened.strftime('%Y-%m') if happened else None,
                               undated='1' if not happened else None)
         if request.accept_mimetypes.best=='application/json':
@@ -336,14 +358,20 @@ def memory(mid):
         record = owned(conn,mid)
         photos = rows(conn,'SELECT id,taken,landmark_id,confirmed,candidate,is_cover FROM Photo WHERE memory_id=? ORDER BY is_cover DESC,id',mid)
         catalogue = places(conn)
-        names = {item.id:item.name for item in catalogue}
-        suggestions, selected = {}, {}
+        place_ids = {item.id for item in catalogue}
+        suggested_places, scene_hints, pending_vision, selected = {}, {}, set(), {}
         for p in photos:
             raw = json.loads(p.candidate or '{}')
-            suggestions[p.id] = [names[i] for i in raw.get('places',[]) if i in names]+raw.get('scenes',[])
+            if not p.confirmed and not p.landmark_id:
+                suggested = next((i for i in raw.get('places',[]) if i in place_ids),None)
+                if suggested:
+                    suggested_places[p.id] = suggested
+                if not raw.get('vision_checked'):
+                    pending_vision.add(p.id)
+            scene_hints[p.id] = raw.get('scenes',[])
             selected[p.id] = {r.tag_id for r in rows(conn,'SELECT tag_id FROM PhotoTag WHERE photo_id=?',p.id)}
         return render_template('memory.html',record=record,photos=photos,places=catalogue,scenes=scenes(conn),selected=selected,
-            suggestions=suggestions,tags=tagged(conn,mid),
+            suggested_places=suggested_places,scene_hints=scene_hints,pending_vision=pending_vision,tags=tagged(conn,mid),
             pinned=one(conn,'SELECT 1 FROM MemoryPin WHERE memory_id=? AND owner_id=?',mid,g.user.id),
             public_post=one(conn,'SELECT category FROM CommunityPost WHERE memory_id=?',mid),
             related=rows(conn,"""SELECT DISTINCT l.id,l.name FROM Photo p JOIN Landmark l ON l.id=p.landmark_id
@@ -406,8 +434,21 @@ def photo_action(mid,pid,action):
     with transaction(owner) as conn:
         lock_account(conn,owner)
         record = owned(conn,mid)
-        if not one(conn,'SELECT id FROM Photo WHERE id=? AND memory_id=?',pid,mid):
+        selected_photo = one(conn,'SELECT candidate,confirmed,landmark_id FROM Photo WHERE id=? AND memory_id=?',pid,mid)
+        if not selected_photo:
             abort(404)
+        if action=='suggest':
+            candidate = json.loads(selected_photo.candidate or '{}')
+            if not (selected_photo.confirmed or selected_photo.landmark_id or candidate.get('vision_checked')):
+                raw_hint = request.form.get('hint','')
+                try:
+                    hint = json.loads(raw_hint) if len(raw_hint)<=250 else None
+                except ValueError:
+                    hint = None
+                apply_photo_hint(candidate,hint,{(p.campus,p.name):p.id for p in places(conn)} if hint else {})
+                if candidate.get('vision_checked'):
+                    conn.execute('UPDATE Photo SET candidate=? WHERE id=?',json.dumps(candidate,ensure_ascii=False),pid)
+            return '',204
         if action=='delete':
             if not (record.title or record.body) and one(conn,'SELECT COUNT(*) FROM Photo WHERE memory_id=?',mid)[0]==1:
                 raise ValueError('请先添加文字，或删除整条记忆。')
@@ -424,7 +465,11 @@ def photo_action(mid,pid,action):
             if lid and not landmark:
                 abort(400)
             confirmed = bool(checkin) or request.form.get('confirmed')=='yes'
-            conn.execute('UPDATE Photo SET landmark_id=?,taken=?,confirmed=? WHERE id=?',lid,day('taken'),confirmed,pid)
+            candidate = json.loads(selected_photo.candidate or '{}')
+            candidate.pop('places',None)
+            candidate['vision_checked'] = True
+            conn.execute('UPDATE Photo SET landmark_id=?,taken=?,confirmed=?,candidate=? WHERE id=?',
+                         lid,day('taken'),confirmed,json.dumps(candidate,ensure_ascii=False),pid)
             conn.execute('DELETE FROM PhotoTag WHERE photo_id=?',pid)
             for tag in set(request.form.getlist('scene',type=int)):
                 conn.execute('INSERT PhotoTag SELECT ?,id FROM Tag WHERE id=? AND is_scene=1',pid,tag)

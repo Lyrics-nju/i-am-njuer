@@ -62,49 +62,124 @@ async function recommend(image) {
     return places[matchLandmark(features, index)] ?? null;
 }
 
-const observer = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
-    for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        observer.unobserve(entry.target);
-        entry.target.querySelector('[data-scan-start]').click();
-    }
-}, {rootMargin:'0px 0px 120px',threshold:0}) : null;
+function enqueue(image) {
+    const result = queue.then(() => recommend(image));
+    queue = result.catch(() => {});
+    return result;
+}
 
-for (const panel of document.querySelectorAll('[data-landmark-scan]')) {
-    const form = panel.closest('form');
-    const image = panel.closest('.photo-panel').querySelector('[data-checkin-photo]');
-    const status = panel.querySelector('[data-scan-status]');
-    const start = panel.querySelector('[data-scan-start]');
-    const confirm = panel.querySelector('[data-scan-confirm]');
-    panel.hidden = false;
-    status.textContent = '从照片找校园地标';
-    start.addEventListener('click', () => {
-        observer?.unobserve(panel);
-        start.disabled = true;
-        confirm.hidden = true;
-        confirm.disabled = true;
-        status.textContent = '正在识别照片…';
-        queue = queue.then(async () => {
-            try {
-                const match = await recommend(image);
-                const option = match && [...form.elements.landmark.options].find(item =>
-                    item.dataset.campus === match[0] && item.dataset.placeName === match[1]);
-                if (!option) {
-                    status.textContent = '没有找到可靠的地标，可以在下方手动选择。';
-                    return;
-                }
-                status.textContent = `可能是${match[1]} · ${match[0]}`;
-                confirm.textContent = `确认在${match[1]}打卡`;
-                confirm.value = option.value;
-                confirm.disabled = false;
-                confirm.hidden = false;
-                start.hidden = true;
-            } catch {
-                status.textContent = '暂时无法识别，可以重试或手动选择。';
-            } finally {
-                start.disabled = false;
+function scanUpload(file) {
+    const image = new Image();
+    const url = URL.createObjectURL(file);
+    image.src = url;
+    return enqueue(image)
+        .then(match => match ?? [])
+        .catch(() => null)
+        .finally(() => URL.revokeObjectURL(url));
+}
+
+function prepareEditor(editor) {
+    const {photos, location, place, latitude} = editor.elements;
+    const defaultPlaceholder = location.placeholder;
+    const fingerprint = file => JSON.stringify([file.name, file.size, file.lastModified, file.type]);
+    const scans = new Map();
+    const currentFiles = () => [...photos.files].filter(file => file.name);
+    let batch = Promise.resolve();
+    let locationTouched = false;
+    let suggestedName = '';
+    let waitingToSubmit = false;
+    let resumingSubmit = false;
+
+    function keepManualLocation() {
+        locationTouched = true;
+        if (suggestedName) location.placeholder = defaultPlaceholder;
+        suggestedName = '';
+    }
+    location.addEventListener('input', keepManualLocation);
+    place.addEventListener('change', keepManualLocation);
+    editor.querySelector('[data-locate]').addEventListener('click', keepManualLocation);
+    editor.querySelector('[data-clear-location]').addEventListener('click', keepManualLocation);
+
+    function updatePhotos() {
+        const files = currentFiles();
+        if (files.length > 6 || files.some(file => file.size > 8 * 1024 * 1024)) return;
+        if (suggestedName) location.placeholder = defaultPlaceholder;
+        suggestedName = '';
+        const results = files.map(file => {
+            const key = fingerprint(file);
+            if (!scans.has(key)) {
+                const scan = {result: null, done: false};
+                scan.promise = scanUpload(file).then(result => {
+                    scan.result = result;
+                    scan.done = true;
+                    return result;
+                });
+                scans.set(key, scan);
             }
+            return scans.get(key).promise;
         });
+        const pending = Promise.all(results);
+        batch = pending;
+        pending.then(matches => {
+            const [first] = matches;
+            if (batch !== pending || !first?.length || locationTouched || location.value.trim() || place.value || latitude.value) return;
+            if (!matches.every(match => match?.[0] === first[0] && match?.[1] === first[1])) return;
+            suggestedName = first[1];
+            location.placeholder = suggestedName;
+        });
+    }
+
+    photos.addEventListener('change', updatePhotos);
+    editor.addEventListener('formdata', ({formData}) => {
+        const files = formData.getAll('photos').filter(file => file.name);
+        const hints = files.map(file => scans.get(fingerprint(file))?.result ?? null);
+        if (hints.some(hint => hint !== null)) formData.set('landmark_hints', JSON.stringify(hints));
+        if (suggestedName && !location.value.trim() && !place.value && !latitude.value) {
+            formData.set('location', suggestedName);
+        }
     });
-    observer?.observe(panel);
+    editor.addEventListener('submit', async event => {
+        if (resumingSubmit || event.defaultPrevented) return;
+        if (!waitingToSubmit && !currentFiles().some(file => scans.get(fingerprint(file))?.done === false)) return;
+        event.preventDefault();
+        if (waitingToSubmit) return;
+        waitingToSubmit = true;
+        const label = editor.querySelector('[data-save-label]');
+        const idleLabel = label.textContent;
+        label.textContent = '正在保存…';
+        let timeout;
+        await Promise.race([batch, new Promise(resolve => { timeout = setTimeout(resolve, 4000); })]);
+        clearTimeout(timeout);
+        waitingToSubmit = false;
+        label.textContent = idleLabel;
+        resumingSubmit = true;
+        editor.requestSubmit(event.submitter);
+        resumingSubmit = false;
+    }, {capture: true});
+    updatePhotos();
+}
+
+const editor = document.querySelector('[data-editor]');
+if (editor) prepareEditor(editor);
+
+for (const target of document.querySelectorAll('[data-photo-suggestion]')) {
+    const select = target.matches('select') ? target : null;
+    const image = select?.closest('.photo-panel').querySelector('[data-checkin-photo]') ?? new Image();
+    if (!select) image.src = target.dataset.photoSource;
+    let touched = false;
+    for (const event of ['pointerdown', 'keydown', 'change']) {
+        select?.addEventListener(event, () => { touched = true; }, {once: true});
+    }
+    enqueue(image).then(match => {
+        if (select && !touched && match) {
+            const option = [...select.options].find(item =>
+                item.dataset.campus === match[0] && item.dataset.placeName === match[1]);
+            if (option) select.value = option.value;
+        }
+        return fetch(target.dataset.photoSuggestion, {
+            method: 'POST',
+            body: new URLSearchParams({csrf: target.dataset.csrf, hint: JSON.stringify(match ?? [])}),
+            keepalive: true,
+        });
+    }).catch(() => {});
 }

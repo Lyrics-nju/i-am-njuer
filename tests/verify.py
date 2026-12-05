@@ -117,9 +117,17 @@ def test():
         get(other,f'/photo/{last_photo}',404)
         get(admin,f'/photo/{last_photo}',404)
         if index == 0:
+            suggestion = f'{record_url}/photo/{last_photo}/suggest'
+            hint = {'hint':json.dumps(['鼓楼','北大楼'],ensure_ascii=False)}
+            post(other,suggestion,hint,404)
+            post(member,suggestion,hint,204)
+            body = get(member,record_url)
+            checked('后台地点建议只对照片主人可用，预填后仍待确认',
+                    ' selected>' in body.split(f'<option value="{lid}"',1)[1].split('</option>',1)[0]
+                    and 'value="yes" checked' not in body)
             assert '已解锁' not in get(member,'/badges').split('初识南大',1)[1].split('</details>',1)[0]
-        mark = {'checkin_landmark':lid} if index == 0 else {'landmark':lid,'confirmed':'yes'}
-        post(member,f'{record_url}/photo/{last_photo}/annotate',{'scene':scene,'taken':f'2025-{month:02}-08',**mark})
+        post(member,f'{record_url}/photo/{last_photo}/annotate',
+             {'scene':scene,'taken':f'2025-{month:02}-08','landmark':lid,'confirmed':'yes'})
         if index == 0:
             assert '已在北大楼打卡。' in get(member,record_url)
         collection = get(member,'/badges')
@@ -163,12 +171,13 @@ def test():
     get(guest,f'/explore/{published}')
     get(guest,f'/proposal/{pid}/image')
     candidate_record = post(member,'/memory/new',{'title':'识别参考测试','photos':photo(5)})
-    checked('授权参考图可生成地点候选',land_title in get(member,candidate_record).split('候选：')[1].split('</p>')[0])
+    selected_option = f'<option value="{published}"'
+    checked('授权参考图会预填地点', ' selected>' in get(member,candidate_record).split(selected_option,1)[1].split('</option>',1)[0])
     post(member,f'/proposal/{pid}/revoke',{'mode':'public'})
     get(guest,f'/proposal/{pid}/image',404)
     post(member,f'/proposal/{pid}/revoke',{'mode':'reference'})
     candidate_record = post(member,'/memory/new',{'title':'参考撤回测试','photos':photo(5)})
-    checked('展示与参考授权可分别撤回', '候选：'+land_title not in get(member,candidate_record))
+    checked('展示与参考授权可分别撤回', ' selected>' not in get(member,candidate_record).split(selected_option,1)[1].split('</option>',1)[0])
     idea = '业务验收成就 '+suffix
     fields = {'kind':'achievement','title':idea,'description':'两条已保存记忆','rule':'memories','threshold':'2'}
     post(member,'/workshop',fields)
